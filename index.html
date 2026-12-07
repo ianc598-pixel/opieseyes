@@ -197,6 +197,8 @@
   .licence-result .status { color: var(--green); font-weight: 700; }
   .licence-result dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin-top: 10px; font-size: 0.95rem; }
   .licence-result dt { color: var(--muted); }
+  .licence-remove { margin-top: 14px; background: none; border: none; color: var(--muted); font-size: 0.85rem; cursor: pointer; padding: 0; text-decoration: underline; }
+  .licence-remove:hover { color: var(--text); }
   .demo-note { color: var(--muted); font-size: 0.85rem; margin-top: 14px; }
 
   /* Contact */
@@ -622,6 +624,7 @@
           <dt>Expiry date</dt><dd id="licExpiry"></dd>
         </dl>
         <p id="licMessage"></p>
+        <button class="licence-remove" id="removeLicence" type="button">Remove licence</button>
       </div>
       <p class="demo-note">Licence keys are checked against the OpiesEyes licence server.</p>
     </div>
@@ -895,6 +898,16 @@ function chatbotReply(input) {
   // Licence dashboard (validated against the real licence API)
   var licensed = false;
   var licensedPlan = '';
+  var LICENCE_STORAGE_KEY = 'opieseyes_licence_key';
+  function getStoredLicenceKey() {
+    try { return window.localStorage.getItem(LICENCE_STORAGE_KEY) || ''; } catch (e) { return ''; }
+  }
+  function saveLicenceKey(key) {
+    try { window.localStorage.setItem(LICENCE_STORAGE_KEY, key); } catch (e) {}
+  }
+  function clearStoredLicenceKey() {
+    try { window.localStorage.removeItem(LICENCE_STORAGE_KEY); } catch (e) {}
+  }
   function showLicenceResult(data, key) {
     var statusEl = document.getElementById('licStatus');
     statusEl.textContent = data.valid ? 'Active' : (data.status === 'expired' ? 'Expired' : (data.status === 'revoked' ? 'Revoked' : 'Invalid'));
@@ -907,6 +920,45 @@ function chatbotReply(input) {
     document.getElementById('licMessage').textContent = data.message || '';
     document.getElementById('licenceResult').classList.add('show');
   }
+  function hideLicenceResult() {
+    document.getElementById('licenceResult').classList.remove('show');
+  }
+  // Validate a key against the server. Only a valid key is saved to localStorage.
+  // isRestore = true when re-validating a key saved from an earlier visit.
+  async function validateLicenceKey(key, isRestore) {
+    var data;
+    try {
+      var res = await fetch('/api/licence/validate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key: key }),
+      });
+      data = await res.json();
+    } catch (e) {
+      // Network error: show the message but leave any stored key untouched.
+      showLicenceResult({ valid: false, status: 'invalid', message: 'Could not reach the licence server. Check your connection and try again.' }, key);
+      return false;
+    }
+    if (data.valid) {
+      licensed = true;
+      licensedPlan = data.plan || '';
+      saveLicenceKey(key);
+      showLicenceResult(data, key);
+      return true;
+    }
+    licensed = false;
+    licensedPlan = '';
+    // Only clear the stored key when the key that just failed is the stored one,
+    // so typing a wrong key by hand never wipes a good saved key.
+    if (isRestore || key === getStoredLicenceKey()) { clearStoredLicenceKey(); }
+    if (isRestore) {
+      document.getElementById('licenceKey').value = '';
+      showLicenceResult(data, '');
+    } else {
+      showLicenceResult(data, key);
+    }
+    return false;
+  }
   document.getElementById('checkLicence').addEventListener('click', async function () {
     var btn = document.getElementById('checkLicence');
     var key = document.getElementById('licenceKey').value.trim().toUpperCase();
@@ -914,27 +966,27 @@ function chatbotReply(input) {
     btn.textContent = 'Checking…';
     licensed = false;
     licensedPlan = '';
-    try {
-      var res = await fetch('/api/licence/validate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ key: key }),
-      });
-      var data = await res.json();
-      if (data.valid) {
-        licensed = true;
-        licensedPlan = data.plan || '';
-      }
-      showLicenceResult(data, key);
-    } catch (e) {
-      showLicenceResult({ valid: false, status: 'invalid', message: 'Could not reach the licence server. Check your connection and try again.' }, key);
-    }
+    await validateLicenceKey(key, false);
     btn.disabled = false;
     btn.textContent = 'Check Licence';
   });
   document.getElementById('licenceKey').addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); document.getElementById('checkLicence').click(); }
   });
+  document.getElementById('removeLicence').addEventListener('click', function () {
+    clearStoredLicenceKey();
+    licensed = false;
+    licensedPlan = '';
+    document.getElementById('licenceKey').value = '';
+    hideLicenceResult();
+  });
+  // Restore a saved licence key on page load (re-validated against the server).
+  (function restoreLicenceKey() {
+    var stored = getStoredLicenceKey();
+    if (!stored) { return; }
+    document.getElementById('licenceKey').value = stored;
+    validateLicenceKey(stored, true);
+  })();
 
   // Download requires a valid licence key (checked against the licence API)
   document.getElementById('downloadBtn').addEventListener('click', function () {
