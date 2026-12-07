@@ -70,12 +70,12 @@
   }
 
   main { max-width: 1100px; margin: 0 auto; padding: 0 16px 60px; }
-  section { padding: 56px 0 8px; scroll-margin-top: 70px; }
+  section { padding: 64px 0 8px; scroll-margin-top: 70px; }
   h2 { font-size: 1.7rem; margin-bottom: 8px; }
   .section-sub { color: var(--muted); margin-bottom: 24px; max-width: 720px; }
 
   /* Hero */
-  .hero { text-align: center; padding: 72px 0 40px; }
+  .hero { text-align: center; padding: 80px 0 48px; }
   .hero h1 { font-size: 2.4rem; line-height: 1.15; margin-bottom: 16px; }
   .hero h1 span { color: var(--accent2); }
   .hero p.lead { color: var(--muted); font-size: 1.15rem; max-width: 640px; margin: 0 auto 28px; }
@@ -220,6 +220,41 @@
   .download-note { background: rgba(52, 211, 153, 0.12); border: 1px solid var(--green); color: var(--green); }
   .gate-note { background: rgba(245, 185, 66, 0.12); border: 1px solid var(--gold); color: var(--gold); }
 
+  /* How it works */
+  .how-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .step { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px 18px; text-align: center; }
+  .step-num { width: 38px; height: 38px; margin: 0 auto 12px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; }
+  .step h3 { font-size: 1.05rem; margin-bottom: 4px; }
+  .step p { color: var(--muted); font-size: 0.95rem; }
+  @media (max-width: 700px) { .how-steps { grid-template-columns: 1fr; } }
+
+  /* Suggestion prompts */
+  .prompt-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .prompt-chip { padding: 11px 18px; border-radius: 999px; font-size: 0.95rem; cursor: pointer; background: var(--card); border: 1px solid var(--border); color: var(--text); font-family: inherit; }
+  .prompt-chip:hover { border-color: var(--accent); }
+  .prompt-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .prompt-answer { display: none; padding: 14px 16px; border-radius: 10px; background: rgba(138, 95, 255, 0.12); border: 1px solid var(--accent); font-size: 0.98rem; }
+  .prompt-answer.show { display: block; }
+
+  /* Clickable feature cards */
+  .feature-card { cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease; }
+  .feature-card:hover, .feature-card:focus-visible { transform: translateY(-2px); border-color: var(--accent); outline: none; }
+  .feature-card .icon svg { width: 28px; height: 28px; color: var(--accent2); }
+  .card-hint { margin-top: 12px; font-size: 0.85rem; color: var(--accent2); }
+
+  /* Plan icons + highlight */
+  .plan-icon { width: 46px; height: 46px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; background: var(--card2); border: 1px solid var(--border); border-radius: 12px; }
+  .plan-icon svg { width: 24px; height: 24px; color: var(--accent2); }
+  .plan.highlight { animation: planPulse 1.2s ease 2; border-color: var(--accent); }
+  @keyframes planPulse { 0%, 100% { box-shadow: 0 0 0 1px var(--accent); } 50% { box-shadow: 0 0 0 6px rgba(138, 95, 255, 0.35); } }
+  .plan-answer { display: none; max-width: 720px; margin: 0 auto 18px; padding: 13px 16px; border-radius: 10px; background: rgba(138, 95, 255, 0.12); border: 1px solid var(--accent); font-size: 0.98rem; text-align: center; }
+  .plan-answer.show { display: block; }
+
+  /* Buttons with icons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn svg { width: 18px; height: 18px; }
+  .hero .btn { padding: 16px 32px; font-size: 1.1rem; }
+
   footer {
     border-top: 1px solid var(--border); margin-top: 60px; padding: 26px 16px;
     text-align: center; color: var(--muted); font-size: 0.9rem;
@@ -230,7 +265,7 @@
 
 <header>
   <div class="nav-wrap">
-    <a class="logo" href="#home"><span class="logo-mark">&#9889;</span> OpiesEyes</a>
+    <a class="logo" href="#home"><span class="logo-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span> OpiesEyes</a>
     <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
     <nav id="mainNav">
       <a href="#home">Home</a>
@@ -251,8 +286,8 @@
     <h1>OpiesEyes<br><span>Professional Phone Repair, Flashing &amp; Unlocking</span></h1>
     <p class="lead">OpiesEyes is the all-in-one servicing tool for mobile technicians — remove FRP, factory reset, read and write firmware, and unlock phones across all major brands.</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="#pricing">Buy a Licence</a>
-      <button class="btn btn-ghost" id="downloadBtn" type="button">Download</button>
+      <a class="btn btn-primary" href="#pricing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 3.5h2.2l2.4 12h9.9l2-8.5H7"/></svg> Buy a Licence</a>
+      <button class="btn btn-ghost" id="downloadBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M6.5 10L12 15.5 17.5 10"/><path d="M4 20.5h16"/></svg> Download</button>
     </div>
     <div class="download-note" id="downloadNote"></div>
     <div class="stats">
@@ -263,20 +298,46 @@
     <div class="premium-strip" style="margin-top: 28px; margin-bottom: 0;"><b>Premium service</b> — personal support from a real technician, fast help when you need it, and a tool that just works.</div>
   </section>
 
+  <!-- How it works -->
+  <section id="how">
+    <h2>How It Works</h2>
+    <p class="section-sub">Three simple steps — no setup headaches.</p>
+    <div class="how-steps">
+      <div class="step"><div class="step-num">1</div><h3>Choose a plan</h3><p>Pick Basic, Pro or Ultimate — whatever fits your work.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>Get your licence key</h3><p>Request a licence and we will send your key.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Download &amp; start repairing</h3><p>Enter your key, download OpiesEyes and get to work.</p></div>
+    </div>
+  </section>
+
+  <!-- What do you need to do? -->
+  <section id="prompts">
+    <h2>What Do You Need to Do?</h2>
+    <p class="section-sub">Tap a job — we will show you which plan covers it.</p>
+    <div class="prompt-chips">
+      <button class="prompt-chip" type="button" data-plan="basic" data-answer="Remove FRP is in Basic, Pro and Ultimate — from $99.">Remove FRP</button>
+      <button class="prompt-chip" type="button" data-plan="basic" data-answer="Factory reset is in Basic, Pro and Ultimate — from $99.">Factory reset a phone</button>
+      <button class="prompt-chip" type="button" data-plan="pro" data-answer="Flashing firmware is in Pro and Ultimate — from $199.">Flash new firmware</button>
+      <button class="prompt-chip" type="button" data-plan="ultimate" data-answer="Removing KG lock is in Ultimate only — $349.">Remove KG lock</button>
+      <button class="prompt-chip" type="button" data-plan="ultimate" data-answer="Changing the serial number is in Ultimate only — $349.">Change serial number</button>
+      <button class="prompt-chip" type="button" data-plan="pro" data-answer="EDL mode is in Pro and Ultimate — from $199.">Fix a phone stuck in EDL mode</button>
+    </div>
+    <div class="prompt-answer" id="promptAnswer"></div>
+  </section>
+
   <!-- 2. Features -->
   <section id="features">
     <h2>Features</h2>
     <p class="section-sub">Everything a phone technician needs, in one tool.</p>
     <div class="grid">
-      <div class="card"><div class="icon">&#128275;</div><h3>Remove FRP</h3><p>Remove Factory Reset Protection via Test Point, EDL and Preloader modes on supported models.</p></div>
-      <div class="card"><div class="icon">&#8635;</div><h3>Factory Reset</h3><p>Factory reset locked phones safely, including via Test Point and Brom/Preloader methods.</p></div>
-      <div class="card"><div class="icon">&#128190;</div><h3>Read &amp; Write Firmware</h3><p>Read and write firmware, scatter files and XML firmware on MTK, Qualcomm and Samsung devices.</p></div>
-      <div class="card"><div class="icon">&#128274;</div><h3>Remove KG Lock &amp; MDM</h3><p>Remove Knox Guard lock and Mobile Device Management locks on supported Samsung and other models.</p></div>
-      <div class="card"><div class="icon">#</div><h3>Change Serial Number</h3><p>Change the serial number on supported Samsung devices via MTP mode.</p></div>
-      <div class="card"><div class="icon">&#9889;</div><h3>EDL / Preloader / Brom Modes</h3><p>Full support for EDL, Preloader and Brom modes across Samsung, Huawei, Xiaomi, Infinix and more.</p></div>
-      <div class="card"><div class="icon">&#128269;</div><h3>Test Point Methods</h3><p>Test Point guides and methods for FRP removal and factory reset on the latest models.</p></div>
-      <div class="card"><div class="icon">&#128187;</div><h3>ADB Tools</h3><p>ADB tools including Device Controller, custom profiles, It Admin Remove, and Reboot to Meta mode.</p></div>
-      <div class="card"><div class="icon">&#128737;</div><h3>Latest Security Patches</h3><p>Regular updates with support for the newest security patches and newly released models.</p></div>
+      <div class="card feature-card" data-plan="basic" tabindex="0" role="button"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.9-1.2"/></svg></div><h3>Remove FRP</h3><p>Remove Factory Reset Protection via Test Point, EDL and Preloader modes on supported models.</p><div class="card-hint">Included in Basic — tap to view plans</div></div>
+      <div class="card feature-card" data-plan="basic" tabindex="0" role="button"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></div><h3>Factory Reset</h3><p>Factory reset locked phones safely, including via Test Point and Brom/Preloader methods.</p><div class="card-hint">Included in Basic — tap to view plans</div></div>
+      <div class="card feature-card" data-plan="pro" tabindex="0" role="button"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div><h3>Read &amp; Write Firmware</h3><p>Read and write firmware, scatter files and XML firmware on MTK, Qualcomm and Samsung devices.</p><div class="card-hint">Included in Pro — tap to view plans</div></div>
+      <div class="card feature-card" data-plan="ultimate" tabindex="0" role="button"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M4 4l16 16"/></svg></div><h3>Remove KG Lock &amp; MDM</h3><p>Remove Knox Guard lock and Mobile Device Management locks on supported Samsung and other models.</p><div class="card-hint">Included in Ultimate — tap to view plans</div></div>
+      <div class="card feature-card" data-plan="ultimate" tabindex="0" role="button"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg></div><h3>Change Serial Number</h3><p>Change the serial number on supported Samsung devices via MTP mode.</p><div class="card-hint">Included in Ultimate — tap to view plans</div></div>
+      <div class="card feature-card" data-plan="pro" tabindex="0" role="button"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></div><h3>EDL / Preloader / Brom Modes</h3><p>Full support for EDL, Preloader and Brom modes across Samsung, Huawei, Xiaomi, Infinix and more.</p><div class="card-hint">Included in Pro — tap to view plans</div></div>
+      <div class="card feature-card" data-plan="pro" tabindex="0" role="button"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></div><h3>Test Point Methods</h3><p>Test Point guides and methods for FRP removal and factory reset on the latest models.</p><div class="card-hint">Included in Pro — tap to view plans</div></div>
+      <div class="card feature-card" data-plan="basic" tabindex="0" role="button"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3"/><path d="M12 15h5"/></svg></div><h3>ADB Tools</h3><p>ADB tools including Device Controller, custom profiles, It Admin Remove, and Reboot to Meta mode.</p><div class="card-hint">Included in Basic — tap to view plans</div></div>
+      <div class="card feature-card" data-plan="pro" tabindex="0" role="button"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 11.5l2 2 4-4.5"/></svg></div><h3>Latest Security Patches</h3><p>Regular updates with support for the newest security patches and newly released models.</p><div class="card-hint">Included in Pro — tap to view plans</div></div>
     </div>
   </section>
 
@@ -296,8 +357,10 @@
     <h2>Pricing</h2>
     <p class="section-sub">Pick the plan that suits you. Cheaper plans include fewer features — Ultimate unlocks everything.</p>
     <div class="gate-note" id="gateNote">A paid licence is required to download OpiesEyes. Choose a plan below, then enter your licence key in the Licence Dashboard.</div>
+    <div class="plan-answer" id="planAnswer"></div>
     <div class="pricing">
-      <div class="plan">
+      <div class="plan" id="plan-basic">
+        <div class="plan-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.78 7.78 5.5 5.5 0 0 1 7.78-7.78zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></div>
         <h3>Basic</h3>
         <div class="price">$99 <span>/ 3 months</span></div>
         <ul>
@@ -307,9 +370,10 @@
           <li>All updates while active</li>
           <li class="service">Standard email support</li>
         </ul>
-        <button class="btn btn-primary" data-plan="Basic — 3 months — $99">Request Licence</button>
+        <button class="btn btn-primary" data-plan="Basic — 3 months — $99"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.78 7.78 5.5 5.5 0 0 1 7.78-7.78zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg> Request Licence</button>
       </div>
-      <div class="plan">
+      <div class="plan" id="plan-pro">
+        <div class="plan-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
         <h3>Pro</h3>
         <div class="price">$199 <span>/ 6 months</span></div>
         <ul>
@@ -320,10 +384,11 @@
           <li>Support for the latest security patches</li>
           <li class="service">Priority support + setup help</li>
         </ul>
-        <button class="btn btn-primary" data-plan="Pro — 6 months — $199">Request Licence</button>
+        <button class="btn btn-primary" data-plan="Pro — 6 months — $199"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.78 7.78 5.5 5.5 0 0 1 7.78-7.78zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg> Request Licence</button>
       </div>
-      <div class="plan featured">
+      <div class="plan featured" id="plan-ultimate">
         <span class="badge">Best Value</span>
+        <div class="plan-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5L7.5 11 12 5l4.5 6L21 8.5 19.5 17h-15L3 8.5z"/><path d="M5 21h14"/></svg></div>
         <h3>Ultimate</h3>
         <div class="price">$349 <span>/ 12 months</span></div>
         <ul>
@@ -332,7 +397,7 @@
           <li>Change serial number</li>
           <li class="service">Priority support, personal 1-on-1 onboarding, early access to new features</li>
         </ul>
-        <button class="btn btn-primary" data-plan="Ultimate — 12 months — $349">Request Licence</button>
+        <button class="btn btn-primary" data-plan="Ultimate — 12 months — $349"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.78 7.78 5.5 5.5 0 0 1 7.78-7.78zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg> Request Licence</button>
       </div>
     </div>
   </section>
@@ -577,6 +642,45 @@
     }
     note.textContent = 'Licence active — your download of OpiesEyes V2.0.4 is ready. (Demo: no file is attached yet — the real download link will be provided with your licence.)';
     note.classList.add('show');
+  });
+
+  // Plan highlight + scroll (used by feature cards and prompt chips)
+  function highlightPlan(plan) {
+    document.querySelectorAll('.plan').forEach(function (p) { p.classList.remove('highlight'); });
+    var el = document.getElementById('plan-' + plan);
+    if (el) {
+      el.classList.add('highlight');
+      setTimeout(function () { el.classList.remove('highlight'); }, 2600);
+    }
+  }
+  function goToPlan(plan) {
+    highlightPlan(plan);
+    document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Feature cards: tap to see the cheapest plan that includes the feature
+  document.querySelectorAll('.feature-card').forEach(function (card) {
+    function activate() { goToPlan(card.getAttribute('data-plan')); }
+    card.addEventListener('click', activate);
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
+    });
+  });
+
+  // Suggestion chips: show which plan covers the job, then go to pricing
+  document.querySelectorAll('.prompt-chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      document.querySelectorAll('.prompt-chip').forEach(function (c) { c.classList.remove('active'); });
+      chip.classList.add('active');
+      var ans = chip.getAttribute('data-answer');
+      var out = document.getElementById('promptAnswer');
+      out.textContent = ans;
+      out.classList.add('show');
+      var pa = document.getElementById('planAnswer');
+      pa.textContent = ans;
+      pa.classList.add('show');
+      goToPlan(chip.getAttribute('data-plan'));
+    });
   });
 
   // Contact form (no backend — show confirmation)
