@@ -1,0 +1,173 @@
+# Build the OpiesEyes Android APK (debug) on GitHub's runners.
+#
+# The local build environment cannot run Gradle (its daemon needs localhost
+# TCP, which the sandbox blocks), so the APK is built here in the cloud.
+# The workflow:
+#   1. Downloads the PWA icons from the live site (the PNGs are binary and
+#      are not stored in this repo).
+#   2. Installs Node, JDK 21 and the Android SDK, and Gradle 8.14.3.
+#   3. Installs the Capacitor dependencies and syncs the web assets.
+#   4. Regenerates the Android launcher icons and splash screens.
+#   5. Runs the Gradle debug build.
+#   6. On success, uploads the APK as a workflow artifact, creates a
+#      GitHub Release holding the APK, and records a status file in the repo.
+#      On failure, records a status file plus the tail of the Gradle log so
+#      the failure can be diagnosed without Actions API access.
+#
+# JDK 21 (not 17): Capacitor 8's capacitor.build.gradle sets
+# sourceCompatibility JavaVersion.VERSION_21, so the build needs JDK 21.
+
+name: Build OpiesEyes APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'android-app/**'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Download PWA icons from the live site
+        run: |
+          mkdir -p android-app/www
+          curl -fsSL -o android-app/www/icon-192.png https://tsm-tool-site-ianc598-1430.vercel.app/icon-192.png
+          curl -fsSL -o android-app/www/icon-512.png https://tsm-tool-site-ianc598-1430.vercel.app/icon-512.png
+          curl -fsSL -o android-app/www/icon-512-maskable.png https://tsm-tool-site-ianc598-1430.vercel.app/icon-512-maskable.png
+          ls -la android-app/www/
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: android-app/package-lock.json
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android platform and build tools
+        run: |
+          if [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          else
+            SDKMANAGER="sdkmanager"
+          fi
+          yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-36" "build-tools;35.0.0" "build-tools;36.0.0"
+
+      - name: Set up Gradle 8.14.3
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.14.3
+
+      - name: Install Capacitor dependencies
+        working-directory: android-app
+        run: npm ci
+
+      - name: Generate launcher icons and splash screens
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 android-app/tools/generate-icons.py
+          ls android-app/android/app/src/main/res/mipmap-xxxhdpi/
+
+      - name: Sync web assets into the Android project
+        working-directory: android-app
+        run: npx cap sync android
+
+      - name: Verify the licence API URL is absolute in the bundled app
+        run: |
+          grep -q "https://tsm-tool-site-ianc598-1430.vercel.app/api/licence/validate" android-app/android/app/src/main/assets/public/index.html
+          echo "Licence API URL is absolute in the bundled app."
+
+      - name: Build debug APK
+        working-directory: android-app/android
+        run: gradle assembleDebug --no-daemon --stacktrace 2>&1 | tee "$GITHUB_WORKSPACE/gradle-build.log"
+
+      - name: Upload APK as workflow artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: opieseyes-apk
+          path: android-app/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Create GitHub Release with the APK
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          APK=android-app/android/app/build/outputs/apk/debug/app-debug.apk
+          SIZE=$(stat -c%s "$APK")
+          TAG="apk-build-${{ github.run_number }}"
+          gh release create "$TAG" "$APK" \
+            --title "OpiesEyes APK (build ${{ github.run_number }})" \
+            --notes "Debug APK for OpiesEyes (package com.opieseyes.app), built by GitHub Actions from commit ${{ github.sha }}. Size: $SIZE bytes. Sideload by downloading the APK on an Android phone and tapping it."
+
+      - name: Record build status (success)
+        if: success()
+        run: |
+          APK=android-app/android/app/build/outputs/apk/debug/app-debug.apk
+          SIZE=$(stat -c%s "$APK")
+          TAG="apk-build-${{ github.run_number }}"
+          RUN_URL="https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          ASSET_URL="https://github.com/${{ github.repository }}/releases/download/${TAG}/app-debug.apk"
+          mkdir -p .github
+          cat > .github/apk-build-status.json <<EOF
+          {
+            "status": "success",
+            "run_number": ${{ github.run_number }},
+            "run_id": "${{ github.run_id }}",
+            "run_url": "$RUN_URL",
+            "tag": "$TAG",
+            "apk_asset_url": "$ASSET_URL",
+            "apk_size_bytes": $SIZE,
+            "commit": "${{ github.sha }}"
+          }
+          EOF
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add .github/apk-build-status.json
+          git commit -m "[skip ci] Record APK build success (run ${{ github.run_number }})" || echo "nothing to commit"
+          git push origin HEAD:main || echo "status push failed"
+
+      - name: Record build status (failure)
+        if: failure()
+        run: |
+          RUN_URL="https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          mkdir -p .github
+          if [ -f "$GITHUB_WORKSPACE/gradle-build.log" ]; then
+            tail -n 200 "$GITHUB_WORKSPACE/gradle-build.log" > .github/apk-build-failure.log
+          else
+            echo "No gradle-build.log was produced; the failure happened before the Gradle build step." > .github/apk-build-failure.log
+          fi
+          cat > .github/apk-build-status.json <<EOF
+          {
+            "status": "failed",
+            "run_number": ${{ github.run_number }},
+            "run_id": "${{ github.run_id }}",
+            "run_url": "$RUN_URL",
+            "failure_log": ".github/apk-build-failure.log",
+            "commit": "${{ github.sha }}"
+          }
+          EOF
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add .github/apk-build-status.json .github/apk-build-failure.log
+          git commit -m "[skip ci] Record APK build failure (run ${{ github.run_number }})" || echo "nothing to commit"
+          git push origin HEAD:main || echo "status push failed"
