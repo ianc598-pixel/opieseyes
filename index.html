@@ -255,6 +255,68 @@
   .btn svg { width: 18px; height: 18px; }
   .hero .btn { padding: 16px 32px; font-size: 1.1rem; }
 
+  /* Chatbot */
+  .chat-fab {
+    position: fixed; right: 20px; bottom: 20px; z-index: 300;
+    width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer;
+    background: var(--accent); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  }
+  .chat-fab:hover { opacity: 0.92; }
+  .chat-fab svg { width: 28px; height: 28px; }
+  .chat-panel {
+    position: fixed; right: 20px; bottom: 92px; z-index: 300;
+    width: 370px; max-width: calc(100vw - 40px);
+    height: 520px; max-height: calc(100vh - 140px);
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: none; flex-direction: column; overflow: hidden;
+  }
+  .chat-panel.open { display: flex; }
+  .chat-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 14px 16px; background: var(--card); border-bottom: 1px solid var(--border);
+  }
+  .chat-header h3 { font-size: 1.05rem; }
+  .chat-header span { color: var(--muted); font-size: 0.85rem; display: block; }
+  .chat-close {
+    background: none; border: none; color: var(--muted);
+    font-size: 1.6rem; line-height: 1; cursor: pointer; padding: 4px 8px;
+  }
+  .chat-close:hover { color: var(--text); }
+  .chat-messages {
+    flex: 1; overflow-y: auto; padding: 14px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .msg {
+    max-width: 85%; padding: 10px 13px; border-radius: 12px;
+    font-size: 0.95rem; line-height: 1.5; white-space: pre-line;
+  }
+  .msg.bot { background: var(--card); border: 1px solid var(--border); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .msg.user { background: var(--accent); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .chat-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 14px 12px; }
+  .chat-chip {
+    padding: 7px 12px; border-radius: 999px; font-size: 0.85rem; cursor: pointer;
+    background: var(--card); border: 1px solid var(--border); color: var(--text); font-family: inherit;
+  }
+  .chat-chip:hover { border-color: var(--accent); }
+  .chat-input-row { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--border); }
+  .chat-input-row input {
+    flex: 1; min-width: 0; padding: 11px 13px; border-radius: 10px; font-size: 0.95rem;
+    background: var(--card); border: 1px solid var(--border); color: var(--text);
+  }
+  .chat-input-row input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+  .chat-send {
+    background: var(--accent); color: #fff; border: none; border-radius: 10px;
+    padding: 0 16px; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+  }
+  .chat-send:hover { opacity: 0.92; }
+  @media (max-width: 480px) {
+    .chat-panel { right: 12px; bottom: 88px; width: calc(100vw - 24px); height: 65vh; }
+    .chat-fab { right: 16px; bottom: 16px; }
+  }
+
   footer {
     border-top: 1px solid var(--border); margin-top: 60px; padding: 26px 16px;
     text-align: center; color: var(--muted); font-size: 0.9rem;
@@ -507,6 +569,105 @@
   OpiesEyes &middot; Professional phone repair, flashing &amp; unlocking
 </footer>
 
+<!-- Chatbot -->
+<button class="chat-fab" id="chatFab" type="button" aria-label="Open chat">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="OpiesEyes Assistant chat">
+  <div class="chat-header">
+    <div><h3>OpiesEyes Assistant</h3><span>Ask about pricing, plans and features</span></div>
+    <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">&times;</button>
+  </div>
+  <div class="chat-messages" id="chatMessages"></div>
+  <div class="chat-chips" id="chatChips"></div>
+  <div class="chat-input-row">
+    <input id="chatInput" type="text" placeholder="Type your question&hellip;" aria-label="Type your question" autocomplete="off">
+    <button class="chat-send" id="chatSend" type="button">Send</button>
+  </div>
+</div>
+
+<script id="chatbot-logic">
+// OpiesEyes Assistant — rule-based FAQ bot. Client-side only: no backend, no API, no cost.
+// Pure function (no DOM access) so it can be tested on its own.
+function chatbotReply(input) {
+  var msg = (input || '').toLowerCase().trim();
+  var PLANS = 'Basic — $99 for 3 months, Pro — $199 for 6 months, and Ultimate — $349 for 12 months. Ultimate is the best value.';
+
+  // Greeting
+  if (/\b(hi|hello|hey)\b/.test(msg) || msg.indexOf('good morning') !== -1 || msg.indexOf('good afternoon') !== -1 || msg.indexOf('good evening') !== -1) {
+    return 'Hi there! I\'m the OpiesEyes Assistant. I can help with pricing, plans, features, supported phones and buying a licence. Tap a suggestion below or type your question.';
+  }
+
+  // Price / cost
+  if (/price|pricing|cost|how much|charge|expensive|cheap/.test(msg)) {
+    return 'Here are the licence plans:\n' + PLANS + '\nCheaper plans include fewer features — Ultimate unlocks everything.';
+  }
+
+  // Buying a licence
+  if (/buy|purchase|order|sign up|get a licen[cs]e|how do i get/.test(msg)) {
+    return 'To buy a licence: choose a plan in the Pricing section, tap "Request Licence" (it fills in the contact form for you), and send the message. We will send you your licence key, then enter it in the Licence Dashboard to activate it.';
+  }
+
+  // KG lock / MDM / serial number -> Ultimate only
+  if (/kg|mdm|serial/.test(msg)) {
+    return 'Removing KG lock and MDM, and changing the serial number, are in Ultimate only — $349 for 12 months.';
+  }
+
+  // Firmware / flashing / EDL / Brom / Preloader / Test Point -> Pro and Ultimate
+  if (/firmware|flash|edl|brom|preloader|test point/.test(msg)) {
+    return 'Reading and writing firmware, and EDL / Preloader / Brom modes, are in Pro and Ultimate — from $199 for 6 months.';
+  }
+
+  // FRP / factory reset -> Basic and up
+  if (/frp|factory reset/.test(msg)) {
+    return 'Removing FRP and factory reset are in Basic, Pro and Ultimate — from $99 for 3 months.';
+  }
+
+  // Which plan (generic — no specific feature mentioned)
+  if (/which plan|what plan|which licen[cs]e/.test(msg)) {
+    return 'It depends on the job:\n- Remove FRP or factory reset: Basic, Pro or Ultimate — from $99.\n- Flash firmware or use EDL mode: Pro or Ultimate — from $199.\n- Remove KG lock or change the serial number: Ultimate only — $349.\nTap a suggestion below and I will point you to the right plan.';
+  }
+
+  // Features
+  if (/feature|what can|what does it do|capabilit/.test(msg)) {
+    return 'OpiesEyes can: Remove FRP, factory reset, read and write firmware, remove KG Lock & MDM, change the serial number, work in EDL / Preloader / Brom modes, use Test Point methods, run ADB tools, and it supports the latest security patches. See the Features section for the full list.';
+  }
+
+  // Download
+  if (/download|install|get the tool/.test(msg)) {
+    return 'A paid licence is required to download OpiesEyes. Enter your licence key in the Licence Dashboard first, then tap the Download button and your download will be ready.';
+  }
+
+  // Brands / models
+  if (/brand|model|supported|phone|device|samsung|huawei|xiaomi|oppo|realme|vivo|infinix|tecno|motorola|honor|oneplus|nokia/.test(msg)) {
+    return 'OpiesEyes supports Samsung, Huawei, Xiaomi, Oppo, Realme, Vivo, Infinix, Tecno, Motorola, Honor, OnePlus and Nokia — over 2,792 models. You can search for your model in the Supported Brands & Models section on this page.';
+  }
+
+  // Support / contact
+  if (/support|help|contact|talk to|human|agent/.test(msg)) {
+    return 'Support depends on your plan: Basic includes standard email support, while Pro and Ultimate include priority support (Ultimate also includes personal 1-on-1 onboarding). For anything else, use the Contact form at the bottom of this page and the team will get back to you.';
+  }
+
+  // Tutorials
+  if (/tutorial|video|guide|how to use|learn/.test(msg)) {
+    return 'There are step-by-step video tutorials in the Tutorials section on this page — including Remove FRP via Test Point, factory reset with Preloader mode, reading and writing firmware, and EDL mode basics.';
+  }
+
+  // Updates / version
+  if (/update|version|latest/.test(msg)) {
+    return 'The latest version is OpiesEyes V2.0.4 (9 April 2025), with new models and methods added regularly. You can see the full changelog in the Updates section. Every plan includes all updates while it is active.';
+  }
+
+  // Licence dashboard / key check
+  if (/licen[cs]e key|dashboard|check my licen[cs]e|my licen[cs]e/.test(msg)) {
+    return 'You can check your licence in the Licence Dashboard section on this page — enter your licence key and tap "Check Licence" to see your plan, status and expiry date.';
+  }
+
+  // Fallback — never invent prices, features, contact details or links
+  return 'I can help with pricing, plans, features, supported phones and buying a licence. For anything else, please use the Contact form at the bottom of this page and the team will get back to you.';
+}
+</script>
+
 <script>
   // Mobile nav toggle
   document.getElementById('menuBtn').addEventListener('click', function () {
@@ -688,6 +849,75 @@
     e.preventDefault();
     document.getElementById('formOk').classList.add('show');
     document.getElementById('formOk').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  // Chatbot UI (client-side FAQ bot — no backend, no API)
+  var chatFab = document.getElementById('chatFab');
+  var chatPanel = document.getElementById('chatPanel');
+  var chatClose = document.getElementById('chatClose');
+  var chatMessages = document.getElementById('chatMessages');
+  var chatChips = document.getElementById('chatChips');
+  var chatInput = document.getElementById('chatInput');
+  var chatSend = document.getElementById('chatSend');
+  var chatOpened = false;
+
+  var CHAT_SUGGESTIONS = [
+    'What does it cost?',
+    'How do I buy a licence?',
+    'Which plan do I need?',
+    'What can it do?',
+    'How do I download it?'
+  ];
+
+  function addChatMsg(text, who) {
+    var div = document.createElement('div');
+    div.className = 'msg ' + who;
+    div.textContent = text;
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function showChatChips() {
+    chatChips.innerHTML = '';
+    CHAT_SUGGESTIONS.forEach(function (s) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chat-chip';
+      b.textContent = s;
+      b.addEventListener('click', function () { sendChatMsg(s); });
+      chatChips.appendChild(b);
+    });
+  }
+
+  function sendChatMsg(text) {
+    var t = (text || '').trim();
+    if (!t) return;
+    addChatMsg(t, 'user');
+    chatInput.value = '';
+    chatChips.innerHTML = '';
+    setTimeout(function () {
+      addChatMsg(chatbotReply(t), 'bot');
+    }, 350);
+  }
+
+  function toggleChat(open) {
+    var willOpen = (typeof open === 'boolean') ? open : !chatPanel.classList.contains('open');
+    chatPanel.classList.toggle('open', willOpen);
+    if (willOpen && !chatOpened) {
+      chatOpened = true;
+      addChatMsg('Hi! I\'m the OpiesEyes Assistant. I can help with pricing, plans, features, supported phones and buying a licence. What would you like to know?', 'bot');
+      showChatChips();
+    }
+    if (willOpen) {
+      setTimeout(function () { chatInput.focus(); }, 100);
+    }
+  }
+
+  chatFab.addEventListener('click', function () { toggleChat(); });
+  chatClose.addEventListener('click', function () { toggleChat(false); });
+  chatSend.addEventListener('click', function () { sendChatMsg(chatInput.value); });
+  chatInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); sendChatMsg(chatInput.value); }
   });
 </script>
 
