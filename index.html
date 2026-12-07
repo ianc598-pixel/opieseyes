@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OpiesEyes — Professional Phone Repair, Flashing &amp; Unlocking</title>
-<meta name="description" content="OpiesEyes — professional phone repair, flashing and unlocking tool for mobile technicians. Remove FRP, factory reset, read and write firmware, and more. Powered by TSM Tool (TurboServiceMobile).">
+<meta name="description" content="OpiesEyes — professional phone repair, flashing and unlocking tool for mobile technicians. Remove FRP, factory reset, read and write firmware, and more.">
 <style>
   :root {
     --bg: #0d0d17;
@@ -230,7 +230,7 @@
 
 <header>
   <div class="nav-wrap">
-    <a class="logo" href="#home"><span class="logo-mark">&#9889;</span> OpiesEyes <small>TSM Tool</small></a>
+    <a class="logo" href="#home"><span class="logo-mark">&#9889;</span> OpiesEyes</a>
     <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
     <nav id="mainNav">
       <a href="#home">Home</a>
@@ -249,7 +249,7 @@
   <!-- 1. Home / Hero -->
   <section class="hero" id="home">
     <h1>OpiesEyes<br><span>Professional Phone Repair, Flashing &amp; Unlocking</span></h1>
-    <p class="lead">OpiesEyes is the all-in-one servicing tool for mobile technicians — remove FRP, factory reset, read and write firmware, and unlock phones across all major brands. Powered by TSM Tool (TurboServiceMobile).</p>
+    <p class="lead">OpiesEyes is the all-in-one servicing tool for mobile technicians — remove FRP, factory reset, read and write firmware, and unlock phones across all major brands.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="#pricing">Buy a Licence</a>
       <button class="btn btn-ghost" id="downloadBtn" type="button">Download</button>
@@ -356,7 +356,7 @@
     <h2>Updates</h2>
     <p class="section-sub">The latest version is <strong>V2.0.4</strong>. OpiesEyes is updated regularly with new models and methods.</p>
     <div class="version">
-      <h3>TurboServiceMobile V2.0.4</h3>
+      <h3>OpiesEyes V2.0.4</h3>
       <div class="date">9 April 2025</div>
       <ul>
         <li>Added Samsung Preloader / Brom V6 — Remove FRP and Factory Reset via Test Point for Galaxy A24, A15 5G, A16, F06, M55 5G, M15 and the Tab S9 series.</li>
@@ -366,22 +366,22 @@
       </ul>
     </div>
     <div class="version">
-      <h3>TurboServiceMobile V2.0.3</h3>
+      <h3>OpiesEyes V2.0.3</h3>
       <div class="date">1 April 2025</div>
       <ul><li>Improvements and optimisation update.</li></ul>
     </div>
     <div class="version">
-      <h3>TurboServiceMobile V2.0.2</h3>
+      <h3>OpiesEyes V2.0.2</h3>
       <div class="date">27 March 2025</div>
       <ul><li>Improvements and optimisation update.</li></ul>
     </div>
     <div class="version">
-      <h3>TurboServiceMobile V2.0.1</h3>
+      <h3>OpiesEyes V2.0.1</h3>
       <div class="date">23 March 2025</div>
       <ul><li>Added Honor Preloader AUTH / Brom (MT6768) — Remove FRP, factory reset, read and write scatter for Honor X6b and Honor Play 20 Pro.</li></ul>
     </div>
     <div class="version">
-      <h3>TurboServiceMobile V2.0.0</h3>
+      <h3>OpiesEyes V2.0.0</h3>
       <div class="date">22 March 2025</div>
       <ul>
         <li>Added Samsung 2025 EDL models — Remove KG, FRP, factory reset, fix MDM, read/write XML firmware and change SN.</li>
@@ -390,7 +390,7 @@
       </ul>
     </div>
     <div class="version">
-      <h3>TSM Tool Pro V1.1.9</h3>
+      <h3>OpiesEyes V1.1.9</h3>
       <div class="date">10 March 2025</div>
       <ul>
         <li>Added Samsung 2025 EDL models, Honor Preloader AUTH (MT6833), Xiaomi Proloader Auth and Xiaomi EDL Bypass.</li>
@@ -405,7 +405,7 @@
     <p class="section-sub">Check your licence status. Enter your licence key below.</p>
     <div class="dash-box">
       <div class="dash-row">
-        <input id="licenceKey" type="text" placeholder="Enter your licence key, e.g. TSM-XXXX-XXXX-XXXX" aria-label="Licence key">
+        <input id="licenceKey" type="text" placeholder="Enter your licence key, e.g. OE-XXXX-XXXX-XXXX" aria-label="Licence key">
         <button class="btn btn-primary" id="checkLicence">Check Licence</button>
       </div>
       <div class="licence-result" id="licenceResult">
@@ -439,7 +439,7 @@
 </main>
 
 <footer>
-  OpiesEyes &middot; Professional phone repair, flashing &amp; unlocking &middot; Powered by TSM Tool (TurboServiceMobile)
+  OpiesEyes &middot; Professional phone repair, flashing &amp; unlocking
 </footer>
 
 <script>
@@ -555,7 +555,7 @@
   // Licence dashboard (client-side demo)
   var licensed = false;
   document.getElementById('checkLicence').addEventListener('click', function () {
-    var key = document.getElementById('licenceKey').value.trim() || 'TSM-DEMO-0000-0000';
+    var key = document.getElementById('licenceKey').value.trim() || 'OE-DEMO-0000-0000';
     licensed = true;
     document.getElementById('licKeyOut').textContent = key;
     var expiry = new Date();
