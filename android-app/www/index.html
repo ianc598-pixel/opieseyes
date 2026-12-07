@@ -1045,7 +1045,7 @@ function chatbotReply(input) {
   async function validateLicenceKey(key, isRestore) {
     var data;
     try {
-      var res = await fetch('https://tsm-tool-site-ianc598-1430.vercel.app/api/licence/validate', {
+      var res = await fetch('https://opieseyes-ianc598-1430.vercel.app/api/licence/validate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ key: key }),
