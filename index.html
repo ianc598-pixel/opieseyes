@@ -152,6 +152,14 @@
   .plan ul { list-style: none; text-align: left; margin: 18px 0 22px; flex: 1; }
   .plan ul li { padding: 6px 0; color: var(--muted); font-size: 0.95rem; }
   .plan ul li::before { content: "\2713  "; color: var(--green); }
+  .plan ul li.service { color: var(--accent2); font-weight: 600; }
+  .plan ul li.service::before { content: "\2605  "; color: var(--gold); }
+  .premium-strip {
+    max-width: 720px; margin: 0 auto 44px; padding: 14px 18px;
+    background: var(--card); border: 1px solid var(--accent); border-radius: 12px;
+    color: var(--text); font-size: 0.98rem; text-align: center;
+  }
+  .premium-strip b { color: var(--accent2); }
   .plan .btn { width: 100%; }
 
   /* Tutorials */
@@ -252,6 +260,7 @@
       <div class="stat"><b>50,000+</b><span>Customers</span></div>
       <div class="stat"><b>2,792+</b><span>Supported Models</span></div>
     </div>
+    <div class="premium-strip" style="margin-top: 28px; margin-bottom: 0;"><b>Premium service</b> — personal support from a real technician, fast help when you need it, and a tool that just works.</div>
   </section>
 
   <!-- 2. Features -->
@@ -296,31 +305,35 @@
           <li>Factory Reset</li>
           <li>ADB tools</li>
           <li>All updates while active</li>
+          <li class="service">Standard email support</li>
         </ul>
         <button class="btn btn-primary" data-plan="Basic — 3 months — $99">Request Licence</button>
       </div>
       <div class="plan">
         <h3>Pro</h3>
-        <div class="price">$179 <span>/ 6 months</span></div>
+        <div class="price">$199 <span>/ 6 months</span></div>
         <ul>
           <li>Everything in Basic</li>
           <li>Read &amp; write firmware</li>
           <li>EDL / Preloader / Brom modes</li>
           <li>Test Point methods</li>
           <li>Support for the latest security patches</li>
+          <li class="service">Priority support + setup help</li>
         </ul>
-        <button class="btn btn-primary" data-plan="Pro — 6 months — $179">Request Licence</button>
+        <button class="btn btn-primary" data-plan="Pro — 6 months — $199">Request Licence</button>
       </div>
       <div class="plan featured">
         <span class="badge">Best Value</span>
         <h3>Ultimate</h3>
-        <div class="price">$299 <span>/ 12 months</span></div>
+        <div class="price">$349 <span>/ 12 months</span></div>
         <ul>
           <li>Everything in Pro</li>
           <li>Remove KG Lock &amp; MDM</li>
           <li>Change serial number</li>
+          <li class="service">Priority support, personal 1-on-1 onboarding, early access to new features</li>
+          <li class="service">14-day money-back guarantee</li>
         </ul>
-        <button class="btn btn-primary" data-plan="Ultimate — 12 months — $299">Request Licence</button>
+        <button class="btn btn-primary" data-plan="Ultimate — 12 months — $349">Request Licence</button>
       </div>
     </div>
   </section>
@@ -400,7 +413,7 @@
         <div>Status: <span class="status">Active</span></div>
         <dl>
           <dt>Licence key</dt><dd id="licKeyOut"></dd>
-          <dt>Plan</dt><dd>Ultimate — 12 months — $299</dd>
+          <dt>Plan</dt><dd>Ultimate — 12 months — $349</dd>
           <dt>Expiry date</dt><dd id="licExpiry"></dd>
           <dt>Registered devices</dt><dd>Samsung Galaxy S23 (SM-S911B), Xiaomi Redmi Note 11</dd>
         </dl>
