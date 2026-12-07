@@ -40,9 +40,9 @@ jobs:
       - name: Download PWA icons from the live site
         run: |
           mkdir -p android-app/www
-          curl -fsSL -o android-app/www/icon-192.png https://tsm-tool-site-ianc598-1430.vercel.app/icon-192.png
-          curl -fsSL -o android-app/www/icon-512.png https://tsm-tool-site-ianc598-1430.vercel.app/icon-512.png
-          curl -fsSL -o android-app/www/icon-512-maskable.png https://tsm-tool-site-ianc598-1430.vercel.app/icon-512-maskable.png
+          curl -fsSL -o android-app/www/icon-192.png https://opieseyes-ianc598-1430.vercel.app/icon-192.png
+          curl -fsSL -o android-app/www/icon-512.png https://opieseyes-ianc598-1430.vercel.app/icon-512.png
+          curl -fsSL -o android-app/www/icon-512-maskable.png https://opieseyes-ianc598-1430.vercel.app/icon-512-maskable.png
           ls -la android-app/www/
 
       - name: Set up Node.js
@@ -114,7 +114,7 @@ jobs:
 
       - name: Verify the licence API URL is absolute in the bundled app
         run: |
-          grep -q "https://tsm-tool-site-ianc598-1430.vercel.app/api/licence/validate" android-app/android/app/src/main/assets/public/index.html
+          grep -q "https://opieseyes-ianc598-1430.vercel.app/api/licence/validate" android-app/android/app/src/main/assets/public/index.html
           echo "Licence API URL is absolute in the bundled app."
 
       - name: Build debug APK
