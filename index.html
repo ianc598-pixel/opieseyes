@@ -82,6 +82,7 @@
   .hero h1 span { color: var(--accent2); }
   .hero p.lead { color: var(--muted); font-size: 1.15rem; max-width: 640px; margin: 0 auto 28px; }
   .btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 44px; }
+  .install-hint { color: var(--muted); font-size: 0.9rem; margin: -28px auto 40px; max-width: 640px; }
   .btn {
     display: inline-block; padding: 13px 26px; border-radius: 10px;
     font-weight: 700; font-size: 1rem; cursor: pointer; border: none;
@@ -431,7 +432,9 @@
     <div class="btn-row">
       <a class="btn btn-primary" href="#pricing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 3.5h2.2l2.4 12h9.9l2-8.5H7"/></svg> Buy a Licence</a>
       <button class="btn btn-ghost" id="downloadBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M6.5 10L12 15.5 17.5 10"/><path d="M4 20.5h16"/></svg> Download</button>
+      <button class="btn btn-ghost" id="installAppBtn" type="button" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 7v6"/><path d="M9.5 10.5L12 13l2.5-2.5"/></svg> Install app</button>
     </div>
+    <p class="install-hint">Tip: you can also install OpiesEyes from your browser menu — look for “Install app” or “Add to Home screen”.</p>
     <div class="download-note" id="downloadNote"></div>
     <div class="stats">
       <div class="stat"><b>282,000+</b><span>Downloads</span></div>
@@ -1282,6 +1285,37 @@ function chatbotReply(input) {
       navigator.serviceWorker.register('/sw.js').catch(function () {});
     }
   });
+
+  // "Install app" button: shown only when the browser offers an install prompt.
+  // Uses the standard beforeinstallprompt flow; the button stays hidden when the
+  // browser does not support it or the app is already installed.
+  (function () {
+    var installBtn = document.getElementById('installAppBtn');
+    var deferredPrompt = null;
+    function hideInstallBtn() { if (installBtn) installBtn.style.display = 'none'; }
+    // Already running as an installed app: never show the button.
+    if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return;
+    if (window.navigator && window.navigator.standalone) return;
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (installBtn) installBtn.style.display = '';
+    });
+    window.addEventListener('appinstalled', function () {
+      deferredPrompt = null;
+      hideInstallBtn();
+    });
+    if (installBtn) {
+      installBtn.addEventListener('click', function () {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function (choice) {
+          if (choice && choice.outcome === 'accepted') hideInstallBtn();
+          deferredPrompt = null;
+        }).catch(function () { deferredPrompt = null; });
+      });
+    }
+  })();
 </script>
 
 </body>
