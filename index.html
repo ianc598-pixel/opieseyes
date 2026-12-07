@@ -225,6 +225,17 @@
   .download-note { background: rgba(52, 211, 153, 0.12); border: 1px solid var(--green); color: var(--green); }
   .gate-note { background: rgba(245, 185, 66, 0.12); border: 1px solid var(--gold); color: var(--gold); }
 
+  /* Download options (shown after a valid licence unlocks Download) */
+  .download-options { display: none; margin: 0 auto 24px; max-width: 640px; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .download-options.show { display: grid; }
+  .download-option { display: flex; align-items: center; gap: 12px; text-align: left; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; color: var(--text); font-family: inherit; font-size: 1rem; cursor: pointer; text-decoration: none; }
+  .download-option:hover { border-color: var(--accent); }
+  .download-option .opt-icon { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 10px; background: rgba(138, 95, 255, 0.15); display: flex; align-items: center; justify-content: center; }
+  .download-option .opt-icon svg { width: 22px; height: 22px; color: var(--accent2); }
+  .download-option b { display: block; font-size: 1rem; }
+  .download-option small { display: block; color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
+  @media (max-width: 700px) { .download-options { grid-template-columns: 1fr; } }
+
   /* How it works */
   .how-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .step { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px 18px; text-align: center; }
@@ -436,6 +447,16 @@
     </div>
     <p class="install-hint">Tip: you can also install OpiesEyes from your browser menu — look for “Install app” or “Add to Home screen”.</p>
     <div class="download-note" id="downloadNote"></div>
+    <div class="download-options" id="downloadOptions">
+      <a class="download-option" href="https://tsm-tool.com/download" target="_blank" rel="noopener">
+        <span class="opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></span>
+        <span><b>Download for Windows</b><small>The repair tool for your Windows PC</small></span>
+      </a>
+      <button class="download-option" id="downloadInstallPhone" type="button">
+        <span class="opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 7v6"/><path d="M9.5 10.5L12 13l2.5-2.5"/></svg></span>
+        <span><b>Install on this phone</b><small>Add the OpiesEyes app to this phone</small></span>
+      </button>
+    </div>
     <div class="stats">
       <div class="stat"><b>282,000+</b><span>Downloads</span></div>
       <div class="stat"><b>50,000+</b><span>Customers</span></div>
@@ -755,7 +776,7 @@ function chatbotReply(input) {
 
   // Download
   if (/download|install|get the tool/.test(msg)) {
-    return 'A paid licence is required to download OpiesEyes. Enter your licence key in the Licence Dashboard first, then tap the Download button and your download will be ready.';
+    return 'A paid licence is required. Enter your licence key in the Licence Dashboard first, then tap Download and choose: "Download for Windows" for the repair tool on your Windows PC, or "Install on this phone" to add the OpiesEyes app to this phone.';
   }
 
   // Brands / models
@@ -982,6 +1003,8 @@ function chatbotReply(input) {
     licensedPlan = '';
     document.getElementById('licenceKey').value = '';
     hideLicenceResult();
+    document.getElementById('downloadNote').classList.remove('show');
+    document.getElementById('downloadOptions').classList.remove('show');
   });
   // Restore a saved licence key on page load (re-validated against the server).
   (function restoreLicenceKey() {
@@ -999,8 +1022,10 @@ function chatbotReply(input) {
       document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    note.textContent = 'Licence active' + (licensedPlan ? ' (' + licensedPlan + ')' : '') + ' — your download of OpiesEyes V2.0.4 is ready. (No file is attached yet — the real download link will be provided with your licence.)';
+    note.textContent = 'Licence active' + (licensedPlan ? ' (' + licensedPlan + ')' : '') + ' — choose how to get OpiesEyes below.';
     note.classList.add('show');
+    var opts = document.getElementById('downloadOptions');
+    if (opts) { opts.classList.add('show'); opts.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
   });
 
   // Plan highlight + scroll (used by feature cards and prompt chips)
@@ -1328,16 +1353,19 @@ function chatbotReply(input) {
     });
     if (helpClose) helpClose.addEventListener('click', hideHelp);
     if (helpModal) helpModal.addEventListener('click', function (e) { if (e.target === helpModal) hideHelp(); });
-    if (installBtn) {
-      installBtn.addEventListener('click', function () {
-        if (!deferredPrompt) { showHelp(); return; }
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.then(function (choice) {
-          if (choice && choice.outcome === 'accepted') hideInstallBtn();
-          deferredPrompt = null;
-        }).catch(function () { deferredPrompt = null; });
-      });
+    // Shared install trigger — also used by the "Install on this phone" download option.
+    function triggerInstall() {
+      if (!deferredPrompt) { showHelp(); return; }
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function (choice) {
+        if (choice && choice.outcome === 'accepted') hideInstallBtn();
+        deferredPrompt = null;
+      }).catch(function () { deferredPrompt = null; });
     }
+    window.opiesEyesInstallApp = triggerInstall;
+    if (installBtn) installBtn.addEventListener('click', triggerInstall);
+    var phoneBtn = document.getElementById('downloadInstallPhone');
+    if (phoneBtn) phoneBtn.addEventListener('click', triggerInstall);
   })();
 </script>
 
