@@ -615,15 +615,15 @@
         <button class="btn btn-primary" id="checkLicence">Check Licence</button>
       </div>
       <div class="licence-result" id="licenceResult">
-        <div>Status: <span class="status">Active</span></div>
+        <div>Status: <span class="status" id="licStatus">—</span></div>
         <dl>
           <dt>Licence key</dt><dd id="licKeyOut"></dd>
-          <dt>Plan</dt><dd>Ultimate — 12 months — $349</dd>
+          <dt>Plan</dt><dd id="licPlan"></dd>
           <dt>Expiry date</dt><dd id="licExpiry"></dd>
-          <dt>Registered devices</dt><dd>Samsung Galaxy S23 (SM-S911B), Xiaomi Redmi Note 11</dd>
         </dl>
+        <p id="licMessage"></p>
       </div>
-      <p class="demo-note">Demo only — this page has no backend yet, so any key shows a sample licence. A real licence system will be connected here.</p>
+      <p class="demo-note">Licence keys are checked against the OpiesEyes licence server.</p>
     </div>
   </section>
 
@@ -892,22 +892,51 @@ function chatbotReply(input) {
     });
   });
 
-  // Licence dashboard (client-side demo)
+  // Licence dashboard (validated against the real licence API)
   var licensed = false;
-  document.getElementById('checkLicence').addEventListener('click', function () {
-    var key = document.getElementById('licenceKey').value.trim() || 'OE-DEMO-0000-0000';
-    licensed = true;
-    document.getElementById('licKeyOut').textContent = key;
-    var expiry = new Date();
-    expiry.setFullYear(expiry.getFullYear() + 1);
-    document.getElementById('licExpiry').textContent = expiry.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+  var licensedPlan = '';
+  function showLicenceResult(data, key) {
+    var statusEl = document.getElementById('licStatus');
+    statusEl.textContent = data.valid ? 'Active' : (data.status === 'expired' ? 'Expired' : (data.status === 'revoked' ? 'Revoked' : 'Invalid'));
+    statusEl.style.color = data.valid ? 'var(--green)' : '#ff6b6b';
+    document.getElementById('licKeyOut').textContent = key || '—';
+    document.getElementById('licPlan').textContent = data.planLabel || data.plan || '—';
+    document.getElementById('licExpiry').textContent = data.expiry
+      ? new Date(data.expiry).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })
+      : '—';
+    document.getElementById('licMessage').textContent = data.message || '';
     document.getElementById('licenceResult').classList.add('show');
+  }
+  document.getElementById('checkLicence').addEventListener('click', async function () {
+    var btn = document.getElementById('checkLicence');
+    var key = document.getElementById('licenceKey').value.trim().toUpperCase();
+    btn.disabled = true;
+    btn.textContent = 'Checking…';
+    licensed = false;
+    licensedPlan = '';
+    try {
+      var res = await fetch('/api/licence/validate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key: key }),
+      });
+      var data = await res.json();
+      if (data.valid) {
+        licensed = true;
+        licensedPlan = data.plan || '';
+      }
+      showLicenceResult(data, key);
+    } catch (e) {
+      showLicenceResult({ valid: false, status: 'invalid', message: 'Could not reach the licence server. Check your connection and try again.' }, key);
+    }
+    btn.disabled = false;
+    btn.textContent = 'Check Licence';
   });
   document.getElementById('licenceKey').addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); document.getElementById('checkLicence').click(); }
   });
 
-  // Download requires a paid licence (client-side demo — no backend yet)
+  // Download requires a valid licence key (checked against the licence API)
   document.getElementById('downloadBtn').addEventListener('click', function () {
     var note = document.getElementById('downloadNote');
     if (!licensed) {
@@ -915,7 +944,7 @@ function chatbotReply(input) {
       document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    note.textContent = 'Licence active — your download of OpiesEyes V2.0.4 is ready. (Demo: no file is attached yet — the real download link will be provided with your licence.)';
+    note.textContent = 'Licence active' + (licensedPlan ? ' (' + licensedPlan + ')' : '') + ' — your download of OpiesEyes V2.0.4 is ready. (No file is attached yet — the real download link will be provided with your licence.)';
     note.classList.add('show');
   });
 
