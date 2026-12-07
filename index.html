@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TSM Tool — Professional Phone Repair, Flashing &amp; Unlocking</title>
-<meta name="description" content="TSM Tool (TurboServiceMobile) by OpiesEyes — professional phone repair, flashing and unlocking tool for mobile technicians. Remove FRP, factory reset, read and write firmware, and more.">
+<title>OpiesEyes — Professional Phone Repair, Flashing &amp; Unlocking</title>
+<meta name="description" content="OpiesEyes — professional phone repair, flashing and unlocking tool for mobile technicians. Remove FRP, factory reset, read and write firmware, and more. Powered by TSM Tool (TurboServiceMobile).">
 <style>
   :root {
     --bg: #0d0d17;
@@ -204,6 +204,14 @@
   }
   .form-ok.show { display: block; }
 
+  .download-note, .gate-note {
+    display: none; margin: 0 auto 24px; padding: 13px 16px; border-radius: 10px;
+    font-size: 0.95rem; max-width: 640px; text-align: center;
+  }
+  .download-note.show, .gate-note.show { display: block; }
+  .download-note { background: rgba(52, 211, 153, 0.12); border: 1px solid var(--green); color: var(--green); }
+  .gate-note { background: rgba(245, 185, 66, 0.12); border: 1px solid var(--gold); color: var(--gold); }
+
   footer {
     border-top: 1px solid var(--border); margin-top: 60px; padding: 26px 16px;
     text-align: center; color: var(--muted); font-size: 0.9rem;
@@ -214,7 +222,7 @@
 
 <header>
   <div class="nav-wrap">
-    <a class="logo" href="#home"><span class="logo-mark">&#9889;</span> TSM Tool <small>by OpiesEyes</small></a>
+    <a class="logo" href="#home"><span class="logo-mark">&#9889;</span> OpiesEyes <small>TSM Tool</small></a>
     <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
     <nav id="mainNav">
       <a href="#home">Home</a>
@@ -232,12 +240,13 @@
 <main>
   <!-- 1. Home / Hero -->
   <section class="hero" id="home">
-    <h1>TSM Tool<br><span>Professional Phone Repair, Flashing &amp; Unlocking</span></h1>
-    <p class="lead">TurboServiceMobile is the all-in-one servicing tool for mobile technicians — remove FRP, factory reset, read and write firmware, and unlock phones across all major brands.</p>
+    <h1>OpiesEyes<br><span>Professional Phone Repair, Flashing &amp; Unlocking</span></h1>
+    <p class="lead">OpiesEyes is the all-in-one servicing tool for mobile technicians — remove FRP, factory reset, read and write firmware, and unlock phones across all major brands. Powered by TSM Tool (TurboServiceMobile).</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="#pricing">Buy a Licence</a>
-      <a class="btn btn-ghost" href="#updates">Download</a>
+      <button class="btn btn-ghost" id="downloadBtn" type="button">Download</button>
     </div>
+    <div class="download-note" id="downloadNote"></div>
     <div class="stats">
       <div class="stat"><b>282,000+</b><span>Downloads</span></div>
       <div class="stat"><b>50,000+</b><span>Customers</span></div>
@@ -277,6 +286,7 @@
   <section id="pricing">
     <h2>Pricing</h2>
     <p class="section-sub">One licence, every feature, all updates included. Pick the plan that suits you.</p>
+    <div class="gate-note" id="gateNote">A paid licence is required to download OpiesEyes. Choose a plan below, then enter your licence key in the Licence Dashboard.</div>
     <div class="pricing">
       <div class="plan">
         <h3>3 Months</h3>
@@ -332,7 +342,7 @@
   <!-- 6. Updates / Changelog -->
   <section id="updates">
     <h2>Updates</h2>
-    <p class="section-sub">The latest version is <strong>V2.0.4</strong>. TSM Tool is updated regularly with new models and methods.</p>
+    <p class="section-sub">The latest version is <strong>V2.0.4</strong>. OpiesEyes is updated regularly with new models and methods.</p>
     <div class="version">
       <h3>TurboServiceMobile V2.0.4</h3>
       <div class="date">9 April 2025</div>
@@ -417,7 +427,7 @@
 </main>
 
 <footer>
-  TSM Tool (TurboServiceMobile) by OpiesEyes &middot; Professional phone repair, flashing &amp; unlocking &middot; tsm-tool.com
+  OpiesEyes &middot; Professional phone repair, flashing &amp; unlocking &middot; Powered by TSM Tool (TurboServiceMobile)
 </footer>
 
 <script>
@@ -524,15 +534,17 @@
     btn.addEventListener('click', function () {
       var plan = btn.getAttribute('data-plan');
       var msg = document.getElementById('cMsg');
-      msg.value = 'Hi, I would like to request a TSM Tool licence — ' + plan + '. Please send me payment details.';
+      msg.value = 'Hi, I would like to request an OpiesEyes licence — ' + plan + '. Please send me payment details.';
       document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
       document.getElementById('cName').focus();
     });
   });
 
   // Licence dashboard (client-side demo)
+  var licensed = false;
   document.getElementById('checkLicence').addEventListener('click', function () {
     var key = document.getElementById('licenceKey').value.trim() || 'TSM-DEMO-0000-0000';
+    licensed = true;
     document.getElementById('licKeyOut').textContent = key;
     var expiry = new Date();
     expiry.setFullYear(expiry.getFullYear() + 1);
@@ -541,6 +553,18 @@
   });
   document.getElementById('licenceKey').addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); document.getElementById('checkLicence').click(); }
+  });
+
+  // Download requires a paid licence (client-side demo — no backend yet)
+  document.getElementById('downloadBtn').addEventListener('click', function () {
+    var note = document.getElementById('downloadNote');
+    if (!licensed) {
+      document.getElementById('gateNote').classList.add('show');
+      document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    note.textContent = 'Licence active — your download of OpiesEyes V2.0.4 is ready. (Demo: no file is attached yet — the real download link will be provided with your licence.)';
+    note.classList.add('show');
   });
 
   // Contact form (no backend — show confirmation)
