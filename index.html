@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TSM Tool — Professional Phone Repair, Flashing &amp; Unlocking</title>
+<meta name="description" content="TSM Tool (TurboServiceMobile) by OpiesEyes — professional phone repair, flashing and unlocking tool for mobile technicians. Remove FRP, factory reset, read and write firmware, and more.">
+<style>
+  :root {
+    --bg: #0d0d17;
+    --bg2: #12121f;
+    --card: #1a1a2e;
+    --card2: #22223a;
+    --accent: #8A5FFF;
+    --accent2: #a78bff;
+    --text: #f2f2f7;
+    --muted: #a8a8c0;
+    --border: #2c2c48;
+    --green: #34d399;
+    --gold: #f5b942;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  a { color: var(--accent2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Header / nav */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,13,23,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-wrap {
+    max-width: 1100px; margin: 0 auto; padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.25rem; color: var(--text); }
+  .logo:hover { text-decoration: none; }
+  .logo-mark {
+    width: 34px; height: 34px; border-radius: 8px; background: var(--accent);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; color: #fff; flex: 0 0 auto;
+  }
+  .logo small { font-weight: 500; color: var(--muted); font-size: 0.8rem; }
+  nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  nav a {
+    color: var(--muted); padding: 8px 10px; border-radius: 8px; font-size: 0.95rem;
+  }
+  nav a:hover { color: var(--text); background: var(--card); text-decoration: none; }
+  .menu-btn {
+    display: none; background: var(--card); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    font-size: 1.2rem; padding: 6px 12px; cursor: pointer;
+  }
+  @media (max-width: 820px) {
+    .menu-btn { display: block; }
+    nav {
+      display: none; width: 100%; flex-direction: column; padding: 8px 0 12px;
+    }
+    nav.open { display: flex; }
+    nav a { padding: 10px 12px; }
+    .nav-wrap { flex-wrap: wrap; }
+  }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 0 16px 60px; }
+  section { padding: 56px 0 8px; scroll-margin-top: 70px; }
+  h2 { font-size: 1.7rem; margin-bottom: 8px; }
+  .section-sub { color: var(--muted); margin-bottom: 24px; max-width: 720px; }
+
+  /* Hero */
+  .hero { text-align: center; padding: 72px 0 40px; }
+  .hero h1 { font-size: 2.4rem; line-height: 1.15; margin-bottom: 16px; }
+  .hero h1 span { color: var(--accent2); }
+  .hero p.lead { color: var(--muted); font-size: 1.15rem; max-width: 640px; margin: 0 auto 28px; }
+  .btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 44px; }
+  .btn {
+    display: inline-block; padding: 13px 26px; border-radius: 10px;
+    font-weight: 700; font-size: 1rem; cursor: pointer; border: none;
+  }
+  .btn:hover { text-decoration: none; opacity: 0.92; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    max-width: 720px; margin: 0 auto;
+  }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 10px; }
+  .stat b { display: block; font-size: 1.5rem; color: var(--accent2); }
+  .stat span { color: var(--muted); font-size: 0.9rem; }
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.9rem; }
+    .stats { grid-template-columns: 1fr; max-width: 320px; }
+  }
+
+  /* Features */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px;
+  }
+  .card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+  .card p { color: var(--muted); font-size: 0.95rem; }
+  .card .icon { font-size: 1.5rem; margin-bottom: 10px; }
+
+  /* Models */
+  .search-box {
+    width: 100%; padding: 13px 16px; border-radius: 10px; font-size: 1rem;
+    background: var(--card); border: 1px solid var(--border); color: var(--text);
+    margin-bottom: 14px;
+  }
+  .search-box:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+  .brand-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .chip {
+    padding: 7px 14px; border-radius: 999px; font-size: 0.9rem; cursor: pointer;
+    background: var(--card); border: 1px solid var(--border); color: var(--muted);
+  }
+  .chip:hover { color: var(--text); border-color: var(--accent); }
+  .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .brand-group { margin-bottom: 22px; }
+  .brand-group h3 { font-size: 1.15rem; margin-bottom: 8px; }
+  .model-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .model {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 7px 12px; font-size: 0.92rem;
+  }
+  .model-note { color: var(--muted); font-size: 0.95rem; }
+  .no-results { color: var(--muted); padding: 18px 0; display: none; }
+  .result-count { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+
+  /* Pricing */
+  .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .plan {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 26px 22px; text-align: center; display: flex; flex-direction: column;
+  }
+  .plan.featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); position: relative; }
+  .plan .badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: #fff; font-size: 0.8rem; font-weight: 700;
+    padding: 3px 12px; border-radius: 999px; white-space: nowrap;
+  }
+  .plan h3 { font-size: 1.2rem; }
+  .plan .price { font-size: 2.2rem; font-weight: 800; margin: 10px 0 2px; }
+  .plan .price span { font-size: 1rem; font-weight: 500; color: var(--muted); }
+  .plan ul { list-style: none; text-align: left; margin: 18px 0 22px; flex: 1; }
+  .plan ul li { padding: 6px 0; color: var(--muted); font-size: 0.95rem; }
+  .plan ul li::before { content: "\2713  "; color: var(--green); }
+  .plan .btn { width: 100%; }
+
+  /* Tutorials */
+  .tut-card { display: flex; flex-direction: column; }
+  .tut-card .dur { color: var(--muted); font-size: 0.85rem; margin-top: 10px; }
+  .tut-card .tag {
+    display: inline-block; align-self: flex-start; font-size: 0.8rem;
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 999px; padding: 3px 10px; color: var(--accent2); margin-bottom: 10px;
+  }
+
+  /* Changelog */
+  .version { border-left: 3px solid var(--accent); padding: 0 0 22px 18px; margin-left: 6px; position: relative; }
+  .version::before {
+    content: ""; position: absolute; left: -8px; top: 4px;
+    width: 13px; height: 13px; border-radius: 50%; background: var(--accent);
+  }
+  .version h3 { font-size: 1.1rem; }
+  .version .date { color: var(--muted); font-size: 0.88rem; margin-bottom: 6px; }
+  .version ul { margin-left: 18px; color: var(--muted); font-size: 0.95rem; }
+  .version ul li { margin-bottom: 3px; }
+
+  /* Dashboard */
+  .dash-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; max-width: 640px; }
+  .dash-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .dash-row input {
+    flex: 1; min-width: 200px; padding: 12px 14px; border-radius: 10px; font-size: 1rem;
+    background: var(--bg2); border: 1px solid var(--border); color: var(--text);
+  }
+  .dash-row input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+  .licence-result { display: none; margin-top: 20px; background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+  .licence-result.show { display: block; }
+  .licence-result .status { color: var(--green); font-weight: 700; }
+  .licence-result dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin-top: 10px; font-size: 0.95rem; }
+  .licence-result dt { color: var(--muted); }
+  .demo-note { color: var(--muted); font-size: 0.85rem; margin-top: 14px; }
+
+  /* Contact */
+  .contact-form { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; max-width: 640px; }
+  .contact-form label { display: block; font-size: 0.92rem; margin: 0 0 5px; color: var(--muted); }
+  .contact-form input, .contact-form textarea {
+    width: 100%; padding: 12px 14px; border-radius: 10px; font-size: 1rem;
+    background: var(--bg2); border: 1px solid var(--border); color: var(--text); margin-bottom: 14px;
+  }
+  .contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+  .contact-form textarea { min-height: 110px; resize: vertical; }
+  .form-ok {
+    display: none; margin-top: 16px; padding: 14px 16px; border-radius: 10px;
+    background: rgba(52, 211, 153, 0.12); border: 1px solid var(--green); color: var(--green);
+  }
+  .form-ok.show { display: block; }
+
+  footer {
+    border-top: 1px solid var(--border); margin-top: 60px; padding: 26px 16px;
+    text-align: center; color: var(--muted); font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a class="logo" href="#home"><span class="logo-mark">&#9889;</span> TSM Tool <small>by OpiesEyes</small></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
+    <nav id="mainNav">
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#models">Models</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#tutorials">Tutorials</a>
+      <a href="#updates">Updates</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Home / Hero -->
+  <section class="hero" id="home">
+    <h1>TSM Tool<br><span>Professional Phone Repair, Flashing &amp; Unlocking</span></h1>
+    <p class="lead">TurboServiceMobile is the all-in-one servicing tool for mobile technicians — remove FRP, factory reset, read and write firmware, and unlock phones across all major brands.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#pricing">Buy a Licence</a>
+      <a class="btn btn-ghost" href="#updates">Download</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>282,000+</b><span>Downloads</span></div>
+      <div class="stat"><b>50,000+</b><span>Customers</span></div>
+      <div class="stat"><b>2,792+</b><span>Supported Models</span></div>
+    </div>
+  </section>
+
+  <!-- 2. Features -->
+  <section id="features">
+    <h2>Features</h2>
+    <p class="section-sub">Everything a phone technician needs, in one tool.</p>
+    <div class="grid">
+      <div class="card"><div class="icon">&#128275;</div><h3>Remove FRP</h3><p>Remove Factory Reset Protection via Test Point, EDL and Preloader modes on supported models.</p></div>
+      <div class="card"><div class="icon">&#8635;</div><h3>Factory Reset</h3><p>Factory reset locked phones safely, including via Test Point and Brom/Preloader methods.</p></div>
+      <div class="card"><div class="icon">&#128190;</div><h3>Read &amp; Write Firmware</h3><p>Read and write firmware, scatter files and XML firmware on MTK, Qualcomm and Samsung devices.</p></div>
+      <div class="card"><div class="icon">&#128274;</div><h3>Remove KG Lock &amp; MDM</h3><p>Remove Knox Guard lock and Mobile Device Management locks on supported Samsung and other models.</p></div>
+      <div class="card"><div class="icon">#</div><h3>Change Serial Number</h3><p>Change the serial number on supported Samsung devices via MTP mode.</p></div>
+      <div class="card"><div class="icon">&#9889;</div><h3>EDL / Preloader / Brom Modes</h3><p>Full support for EDL, Preloader and Brom modes across Samsung, Huawei, Xiaomi, Infinix and more.</p></div>
+      <div class="card"><div class="icon">&#128269;</div><h3>Test Point Methods</h3><p>Test Point guides and methods for FRP removal and factory reset on the latest models.</p></div>
+      <div class="card"><div class="icon">&#128187;</div><h3>ADB Tools</h3><p>ADB tools including Device Controller, custom profiles, It Admin Remove, and Reboot to Meta mode.</p></div>
+      <div class="card"><div class="icon">&#128737;</div><h3>Latest Security Patches</h3><p>Regular updates with support for the newest security patches and newly released models.</p></div>
+    </div>
+  </section>
+
+  <!-- 3. Supported brands and models -->
+  <section id="models">
+    <h2>Supported Brands &amp; Models</h2>
+    <p class="section-sub">Over 2,792 models supported. Search for your model below, or tap a brand to filter.</p>
+    <input class="search-box" id="modelSearch" type="search" placeholder="Search a model, e.g. Galaxy A15, Redmi Note 11, Honor X40&hellip;" aria-label="Search models">
+    <div class="brand-chips" id="brandChips"></div>
+    <div class="result-count" id="resultCount"></div>
+    <div id="modelGroups"></div>
+    <p class="no-results" id="noResults">No models match your search. Try a different model name, or contact us and we will check it for you.</p>
+  </section>
+
+  <!-- 4. Pricing -->
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <p class="section-sub">One licence, every feature, all updates included. Pick the plan that suits you.</p>
+    <div class="pricing">
+      <div class="plan">
+        <h3>3 Months</h3>
+        <div class="price">$35 <span>/ 3 months</span></div>
+        <ul>
+          <li>All features included</li>
+          <li>All updates included</li>
+          <li>2,792+ supported models</li>
+          <li>Support included</li>
+        </ul>
+        <button class="btn btn-primary" data-plan="3 months — $35">Request Licence</button>
+      </div>
+      <div class="plan featured">
+        <span class="badge">Most Popular</span>
+        <h3>6 Months</h3>
+        <div class="price">$50 <span>/ 6 months</span></div>
+        <ul>
+          <li>All features included</li>
+          <li>All updates included</li>
+          <li>2,792+ supported models</li>
+          <li>Support included</li>
+        </ul>
+        <button class="btn btn-primary" data-plan="6 months — $50">Request Licence</button>
+      </div>
+      <div class="plan">
+        <h3>12 Months</h3>
+        <div class="price">$65 <span>/ 12 months</span></div>
+        <ul>
+          <li>All features included</li>
+          <li>All updates included</li>
+          <li>2,792+ supported models</li>
+          <li>Support included</li>
+        </ul>
+        <button class="btn btn-primary" data-plan="12 months — $65">Request Licence</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Tutorials -->
+  <section id="tutorials">
+    <h2>Tutorials</h2>
+    <p class="section-sub">Step-by-step video guides for the most common jobs.</p>
+    <div class="grid">
+      <div class="card tut-card"><span class="tag">FRP</span><h3>Remove FRP via Test Point</h3><p>How to remove Factory Reset Protection using the Test Point method on Samsung and other brands.</p><div class="dur">Video tutorial</div></div>
+      <div class="card tut-card"><span class="tag">Reset</span><h3>Factory Reset with Preloader Mode</h3><p>Factory reset a locked phone with Preloader / Brom mode, including the two-method fallback.</p><div class="dur">Video tutorial</div></div>
+      <div class="card tut-card"><span class="tag">Firmware</span><h3>Read and Write Firmware</h3><p>Reading scatter and XML firmware, and writing firmware safely back to the device.</p><div class="dur">Video tutorial</div></div>
+      <div class="card tut-card"><span class="tag">Lock</span><h3>Remove KG Lock</h3><p>Removing the Knox Guard lock on supported Samsung models, step by step.</p><div class="dur">Video tutorial</div></div>
+      <div class="card tut-card"><span class="tag">Device</span><h3>Change Serial Number</h3><p>Changing the serial number on supported Samsung devices via MTP mode.</p><div class="dur">Video tutorial</div></div>
+      <div class="card tut-card"><span class="tag">EDL</span><h3>EDL Mode: The Basics</h3><p>What EDL mode is, when to use it, and how to connect a phone in EDL mode.</p><div class="dur">Video tutorial</div></div>
+    </div>
+  </section>
+
+  <!-- 6. Updates / Changelog -->
+  <section id="updates">
+    <h2>Updates</h2>
+    <p class="section-sub">The latest version is <strong>V2.0.4</strong>. TSM Tool is updated regularly with new models and methods.</p>
+    <div class="version">
+      <h3>TurboServiceMobile V2.0.4</h3>
+      <div class="date">9 April 2025</div>
+      <ul>
+        <li>Added Samsung Preloader / Brom V6 — Remove FRP and Factory Reset via Test Point for Galaxy A24, A15 5G, A16, F06, M55 5G, M15 and the Tab S9 series.</li>
+        <li>Added Huawei EDL updates — Remove FRP, factory reset, and read/write XML firmware for Honor and Huawei models.</li>
+        <li>Added Infinix Preloader / Brom V6 — Remove FRP and factory reset for MT6789, MT6835, MT6855, MT6895, MT6896 and MT6983 chips.</li>
+        <li>Added It Admin Remove via ADB mode, Reboot to Meta and Remove MDM for Infinix, Tecno and Itel.</li>
+      </ul>
+    </div>
+    <div class="version">
+      <h3>TurboServiceMobile V2.0.3</h3>
+      <div class="date">1 April 2025</div>
+      <ul><li>Improvements and optimisation update.</li></ul>
+    </div>
+    <div class="version">
+      <h3>TurboServiceMobile V2.0.2</h3>
+      <div class="date">27 March 2025</div>
+      <ul><li>Improvements and optimisation update.</li></ul>
+    </div>
+    <div class="version">
+      <h3>TurboServiceMobile V2.0.1</h3>
+      <div class="date">23 March 2025</div>
+      <ul><li>Added Honor Preloader AUTH / Brom (MT6768) — Remove FRP, factory reset, read and write scatter for Honor X6b and Honor Play 20 Pro.</li></ul>
+    </div>
+    <div class="version">
+      <h3>TurboServiceMobile V2.0.0</h3>
+      <div class="date">22 March 2025</div>
+      <ul>
+        <li>Added Samsung 2025 EDL models — Remove KG, FRP, factory reset, fix MDM, read/write XML firmware and change SN.</li>
+        <li>Added Honor Preloader AUTH (MT6765) and TCL Qualcomm models via EDL mode.</li>
+        <li>Added Exploit FRP MTP-Browser Bypass for many brands.</li>
+      </ul>
+    </div>
+    <div class="version">
+      <h3>TSM Tool Pro V1.1.9</h3>
+      <div class="date">10 March 2025</div>
+      <ul>
+        <li>Added Samsung 2025 EDL models, Honor Preloader AUTH (MT6833), Xiaomi Proloader Auth and Xiaomi EDL Bypass.</li>
+        <li>Added Direct Unlock for Realme Tiger T612 / T616 models.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. Licence Dashboard -->
+  <section id="dashboard">
+    <h2>Licence Dashboard</h2>
+    <p class="section-sub">Check your licence status. Enter your licence key below.</p>
+    <div class="dash-box">
+      <div class="dash-row">
+        <input id="licenceKey" type="text" placeholder="Enter your licence key, e.g. TSM-XXXX-XXXX-XXXX" aria-label="Licence key">
+        <button class="btn btn-primary" id="checkLicence">Check Licence</button>
+      </div>
+      <div class="licence-result" id="licenceResult">
+        <div>Status: <span class="status">Active</span></div>
+        <dl>
+          <dt>Licence key</dt><dd id="licKeyOut"></dd>
+          <dt>Plan</dt><dd>12 months — $65</dd>
+          <dt>Expiry date</dt><dd id="licExpiry"></dd>
+          <dt>Registered devices</dt><dd>Samsung Galaxy S23 (SM-S911B), Xiaomi Redmi Note 11</dd>
+        </dl>
+      </div>
+      <p class="demo-note">Demo only — this page has no backend yet, so any key shows a sample licence. A real licence system will be connected here.</p>
+    </div>
+  </section>
+
+  <!-- 8. Contact / Support -->
+  <section id="contact">
+    <h2>Contact &amp; Support</h2>
+    <p class="section-sub">Questions about a licence, a model, or a repair? Send us a message.</p>
+    <form class="contact-form" id="contactForm">
+      <label for="cName">Name</label>
+      <input id="cName" name="name" type="text" required placeholder="Your name">
+      <label for="cEmail">Email</label>
+      <input id="cEmail" name="email" type="email" required placeholder="you@example.com">
+      <label for="cMsg">Message</label>
+      <textarea id="cMsg" name="message" required placeholder="How can we help?"></textarea>
+      <button class="btn btn-primary" type="submit">Send Message</button>
+      <div class="form-ok" id="formOk">Thanks — your message has been received. We will get back to you soon.</div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  TSM Tool (TurboServiceMobile) by OpiesEyes &middot; Professional phone repair, flashing &amp; unlocking &middot; tsm-tool.com
+</footer>
+
+<script>
+  // Mobile nav toggle
+  document.getElementById('menuBtn').addEventListener('click', function () {
+    document.getElementById('mainNav').classList.toggle('open');
+  });
+  document.querySelectorAll('#mainNav a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      document.getElementById('mainNav').classList.remove('open');
+    });
+  });
+
+  // Supported models data
+  var MODELS = [
+    { brand: 'Samsung', models: ['Galaxy A15','Galaxy A15 5G','Galaxy A16','Galaxy A16 5G','Galaxy A24','Galaxy A23','Galaxy A52','Galaxy A52s','Galaxy A71','Galaxy S20 FE','Galaxy S20','Galaxy S22','Galaxy S22 Ultra','Galaxy S23','Galaxy S23 Ultra','Galaxy Z Flip3','Galaxy Z Flip5','Galaxy Z Flip6','Galaxy Z Fold2','Galaxy Note10+','Galaxy Note20 Ultra','Galaxy Tab S9','Galaxy Tab S9+','Galaxy Tab S9 Ultra','Galaxy Tab A9','Galaxy M55 5G','Galaxy F06'] },
+    { brand: 'Honor', models: ['Honor 70','Honor 80','Honor 80 Pro','Honor Magic3','Honor X40','Honor X40 GT','Honor X5','Honor X6','Honor X6b','Honor X7a','Honor 90 Lite','Honor 200 Lite'] },
+    { brand: 'Huawei', models: ['Huawei Mate 50 Pro','Huawei Nova 10','Huawei P60 Pro'] },
+    { brand: 'Xiaomi', models: ['Poco C75','Poco C61','Redmi 14C','Redmi A3 Pro','Black Shark 4','Black Shark 5','Mi 11','Mi 11 Ultra','Poco F3','Poco X3 Pro','Redmi Note 8','Redmi Note 9 Pro','Redmi Note 10 Pro','Redmi Note 11','Redmi K40'] },
+    { brand: 'Realme', models: ['Realme 11','Realme C30','Realme C33','Realme C35','Realme C53','Realme C61','Realme C63','Realme Narzo N63'] },
+    { brand: 'TCL', models: ['TCL 4056L','TCL 5002','TCL 5053','TCL T770','TCL T790'] },
+    { brand: 'Oppo', models: [] },
+    { brand: 'Vivo', models: [] },
+    { brand: 'Infinix', models: [] },
+    { brand: 'Tecno', models: [] },
+    { brand: 'Motorola', models: [] },
+    { brand: 'OnePlus', models: [] },
+    { brand: 'Nokia', models: [] }
+  ];
+
+  var activeBrand = 'All';
+  var searchInput = document.getElementById('modelSearch');
+  var chipsWrap = document.getElementById('brandChips');
+  var groupsWrap = document.getElementById('modelGroups');
+  var countEl = document.getElementById('resultCount');
+  var noResultsEl = document.getElementById('noResults');
+
+  // Brand chips (All + each brand)
+  var brands = ['All'].concat(MODELS.map(function (g) { return g.brand; }));
+  brands.forEach(function (b) {
+    var chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'chip' + (b === 'All' ? ' active' : '');
+    chip.textContent = b;
+    chip.setAttribute('data-brand', b);
+    chip.addEventListener('click', function () {
+      activeBrand = b;
+      document.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('active'); });
+      chip.classList.add('active');
+      renderModels();
+    });
+    chipsWrap.appendChild(chip);
+  });
+
+  function renderModels() {
+    var q = searchInput.value.trim().toLowerCase();
+    groupsWrap.innerHTML = '';
+    var total = 0, shown = 0;
+    MODELS.forEach(function (g) {
+      if (activeBrand !== 'All' && g.brand !== activeBrand) return;
+      var list = g.models.filter(function (m) {
+        return !q || m.toLowerCase().indexOf(q) !== -1 || g.brand.toLowerCase().indexOf(q) !== -1;
+      });
+      total += g.models.length;
+      if (q || activeBrand !== 'All') {
+        if (list.length === 0) return;
+      }
+      shown += list.length;
+      var group = document.createElement('div');
+      group.className = 'brand-group';
+      var h = document.createElement('h3');
+      h.textContent = g.brand;
+      group.appendChild(h);
+      if (list.length > 0) {
+        var wrap = document.createElement('div');
+        wrap.className = 'model-list';
+        list.forEach(function (m) {
+          var s = document.createElement('span');
+          s.className = 'model';
+          s.textContent = m;
+          wrap.appendChild(s);
+        });
+        group.appendChild(wrap);
+      } else {
+        var note = document.createElement('p');
+        note.className = 'model-note';
+        note.textContent = 'Full range supported — contact us to check your model.';
+        group.appendChild(note);
+      }
+      groupsWrap.appendChild(group);
+    });
+    var filtering = q || activeBrand !== 'All';
+    countEl.textContent = filtering
+      ? ('Showing ' + shown + ' model' + (shown === 1 ? '' : 's') + (q ? ' matching "' + searchInput.value.trim() + '"' : '') + (activeBrand !== 'All' ? ' in ' + activeBrand : '') + '.')
+      : (total + ' models listed below — use search or a brand to narrow it down.');
+    noResultsEl.style.display = (filtering && shown === 0) ? 'block' : 'none';
+  }
+
+  searchInput.addEventListener('input', renderModels);
+  renderModels();
+
+  // Pricing: Request Licence prefills the contact form
+  document.querySelectorAll('[data-plan]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var plan = btn.getAttribute('data-plan');
+      var msg = document.getElementById('cMsg');
+      msg.value = 'Hi, I would like to request a TSM Tool licence — ' + plan + '. Please send me payment details.';
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('cName').focus();
+    });
+  });
+
+  // Licence dashboard (client-side demo)
+  document.getElementById('checkLicence').addEventListener('click', function () {
+    var key = document.getElementById('licenceKey').value.trim() || 'TSM-DEMO-0000-0000';
+    document.getElementById('licKeyOut').textContent = key;
+    var expiry = new Date();
+    expiry.setFullYear(expiry.getFullYear() + 1);
+    document.getElementById('licExpiry').textContent = expiry.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+    document.getElementById('licenceResult').classList.add('show');
+  });
+  document.getElementById('licenceKey').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); document.getElementById('checkLicence').click(); }
+  });
+
+  // Contact form (no backend — show confirmation)
+  document.getElementById('contactForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('formOk').classList.add('show');
+    document.getElementById('formOk').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+</script>
+
+</body>
+</html>
