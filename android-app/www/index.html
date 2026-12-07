@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpiesEyes — Professional Phone Repair, Flashing &amp; Unlocking</title>
+<meta name="description" content="OpiesEyes — professional phone repair, flashing and unlocking tool for mobile technicians. Remove FRP, factory reset, read and write firmware, and more.">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#8A5FFF">
+<style>
+  :root {
+    --bg: #0d0d17;
+    --bg2: #12121f;
+    --card: #1a1a2e;
+    --card2: #22223a;
+    --accent: #8A5FFF;
+    --accent2: #a78bff;
+    --text: #f2f2f7;
+    --muted: #a8a8c0;
+    --border: #2c2c48;
+    --green: #34d399;
+    --gold: #f5b942;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  a { color: var(--accent2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Header / nav */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,13,23,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-wrap {
+    max-width: 1100px; margin: 0 auto; padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.25rem; color: var(--text); }
+  .logo:hover { text-decoration: none; }
+  .logo-mark {
+    width: 34px; height: 34px; border-radius: 8px; background: var(--accent);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; color: #fff; flex: 0 0 auto;
+  }
+  .logo small { font-weight: 500; color: var(--muted); font-size: 0.8rem; }
+  nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  nav a {
+    color: var(--muted); padding: 8px 10px; border-radius: 8px; font-size: 0.95rem;
+  }
+  nav a:hover { color: var(--text); background: var(--card); text-decoration: none; }
+  .menu-btn {
+    display: none; background: var(--card); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    font-size: 1.2rem; padding: 6px 12px; cursor: pointer;
+  }
+  @media (max-width: 820px) {
+    .menu-btn { display: block; }
+    nav {
+      display: none; width: 100%; flex-direction: column; padding: 8px 0 12px;
+    }
+    nav.open { display: flex; }
+    nav a { padding: 10px 12px; }
+    .nav-wrap { flex-wrap: wrap; }
+  }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 0 16px 60px; }
+  section { padding: 64px 0 8px; scroll-margin-top: 70px; }
+  h2 { font-size: 1.7rem; margin-bottom: 8px; }
+  .section-sub { color: var(--muted); margin-bottom: 24px; max-width: 720px; }
+
+  /* Hero */
+  .hero { text-align: center; padding: 80px 0 48px; }
+  .hero h1 { font-size: 2.4rem; line-height: 1.15; margin-bottom: 16px; }
+  .hero h1 span { color: var(--accent2); }
+  .hero p.lead { color: var(--muted); font-size: 1.15rem; max-width: 640px; margin: 0 auto 28px; }
+  .btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 44px; }
+  .install-hint { color: var(--muted); font-size: 0.9rem; margin: -28px auto 40px; max-width: 640px; }
+  .btn {
+    display: inline-block; padding: 13px 26px; border-radius: 10px;
+    font-weight: 700; font-size: 1rem; cursor: pointer; border: none;
+  }
+  .btn:hover { text-decoration: none; opacity: 0.92; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    max-width: 720px; margin: 0 auto;
+  }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 10px; }
+  .stat b { display: block; font-size: 1.5rem; color: var(--accent2); }
+  .stat span { color: var(--muted); font-size: 0.9rem; }
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.9rem; }
+    .stats { grid-template-columns: 1fr; max-width: 320px; }
+  }
+
+  /* Features */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px;
+  }
+  .card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+  .card p { color: var(--muted); font-size: 0.95rem; }
+  .card .icon { font-size: 1.5rem; margin-bottom: 10px; }
+
+  /* Models */
+  .search-box {
+    width: 100%; padding: 13px 16px; border-radius: 10px; font-size: 1rem;
+    background: var(--card); border: 1px solid var(--border); color: var(--text);
+    margin-bottom: 14px;
+  }
+  .search-box:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+  .brand-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .chip {
+    padding: 7px 14px; border-radius: 999px; font-size: 0.9rem; cursor: pointer;
+    background: var(--card); border: 1px solid var(--border); color: var(--muted);
+  }
+  .chip:hover { color: var(--text); border-color: var(--accent); }
+  .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .brand-group { margin-bottom: 22px; }
+  .brand-group h3 { font-size: 1.15rem; margin-bottom: 8px; }
+  .model-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .model {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 7px 12px; font-size: 0.92rem;
+  }
+  .model-note { color: var(--muted); font-size: 0.95rem; }
+  .no-results { color: var(--muted); padding: 18px 0; display: none; }
+  .result-count { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+
+  /* Pricing */
+  .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .plan {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 26px 22px; text-align: center; display: flex; flex-direction: column;
+  }
+  .plan.featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); position: relative; }
+  .plan .badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: #fff; font-size: 0.8rem; font-weight: 700;
+    padding: 3px 12px; border-radius: 999px; white-space: nowrap;
+  }
+  .plan h3 { font-size: 1.2rem; }
+  .plan .price { font-size: 2.2rem; font-weight: 800; margin: 10px 0 2px; }
+  .plan .price span { font-size: 1rem; font-weight: 500; color: var(--muted); }
+  .plan ul { list-style: none; text-align: left; margin: 18px 0 22px; flex: 1; }
+  .plan ul li { padding: 6px 0; color: var(--muted); font-size: 0.95rem; }
+  .plan ul li::before { content: "\2713  "; color: var(--green); }
+  .plan ul li.service { color: var(--accent2); font-weight: 600; }
+  .plan ul li.service::before { content: "\2605  "; color: var(--gold); }
+  .premium-strip {
+    max-width: 720px; margin: 0 auto 44px; padding: 14px 18px;
+    background: var(--card); border: 1px solid var(--accent); border-radius: 12px;
+    color: var(--text); font-size: 0.98rem; text-align: center;
+  }
+  .premium-strip b { color: var(--accent2); }
+  .plan .btn { width: 100%; }
+
+  /* Tutorials */
+  .tut-card { display: flex; flex-direction: column; }
+  .tut-card .dur { color: var(--muted); font-size: 0.85rem; margin-top: 10px; }
+  .tut-card .tag {
+    display: inline-block; align-self: flex-start; font-size: 0.8rem;
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 999px; padding: 3px 10px; color: var(--accent2); margin-bottom: 10px;
+  }
+
+  /* Changelog */
+  .version { border-left: 3px solid var(--accent); padding: 0 0 22px 18px; margin-left: 6px; position: relative; }
+  .version::before {
+    content: ""; position: absolute; left: -8px; top: 4px;
+    width: 13px; height: 13px; border-radius: 50%; background: var(--accent);
+  }
+  .version h3 { font-size: 1.1rem; }
+  .version .date { color: var(--muted); font-size: 0.88rem; margin-bottom: 6px; }
+  .version ul { margin-left: 18px; color: var(--muted); font-size: 0.95rem; }
+  .version ul li { margin-bottom: 3px; }
+
+  /* Dashboard */
+  .dash-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; max-width: 640px; }
+  .dash-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .dash-row input {
+    flex: 1; min-width: 200px; padding: 12px 14px; border-radius: 10px; font-size: 1rem;
+    background: var(--bg2); border: 1px solid var(--border); color: var(--text);
+  }
+  .dash-row input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+  .licence-result { display: none; margin-top: 20px; background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+  .licence-result.show { display: block; }
+  .licence-result .status { color: var(--green); font-weight: 700; }
+  .licence-result dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin-top: 10px; font-size: 0.95rem; }
+  .licence-result dt { color: var(--muted); }
+  .licence-remove { margin-top: 14px; background: none; border: none; color: var(--muted); font-size: 0.85rem; cursor: pointer; padding: 0; text-decoration: underline; }
+  .licence-remove:hover { color: var(--text); }
+  .demo-note { color: var(--muted); font-size: 0.85rem; margin-top: 14px; }
+  /* Phone Tools (Android app only) */
+  .pt-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; max-width: 760px; margin-bottom: 20px; }
+  .pt-box h3 { font-size: 1.1rem; margin-bottom: 8px; }
+  .pt-box p { color: var(--muted); font-size: 0.95rem; }
+  .pt-warn { background: rgba(245, 185, 66, 0.12); border: 1px solid var(--gold); color: var(--gold); border-radius: 10px; padding: 12px 14px; font-size: 0.9rem; margin: 12px 0; }
+  .pt-status { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-size: 0.95rem; white-space: pre-wrap; word-break: break-word; min-height: 20px; margin-top: 12px; }
+  .pt-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .pt-field { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; font-size: 0.9rem; color: var(--muted); }
+  .pt-field input[type="text"], .pt-field input[type="number"] { background: var(--bg2); border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 10px 12px; font-size: 0.95rem; }
+  .pt-field input[type="file"] { font-size: 0.9rem; }
+
+  /* Contact */
+  .contact-form { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; max-width: 640px; }
+  .contact-form label { display: block; font-size: 0.92rem; margin: 0 0 5px; color: var(--muted); }
+  .contact-form input, .contact-form textarea {
+    width: 100%; padding: 12px 14px; border-radius: 10px; font-size: 1rem;
+    background: var(--bg2); border: 1px solid var(--border); color: var(--text); margin-bottom: 14px;
+  }
+  .contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+  .contact-form textarea { min-height: 110px; resize: vertical; }
+  .form-ok {
+    display: none; margin-top: 16px; padding: 14px 16px; border-radius: 10px;
+    background: rgba(52, 211, 153, 0.12); border: 1px solid var(--green); color: var(--green);
+  }
+  .form-ok.show { display: block; }
+
+  .download-note, .gate-note {
+    display: none; margin: 0 auto 24px; padding: 13px 16px; border-radius: 10px;
+    font-size: 0.95rem; max-width: 640px; text-align: center;
+  }
+  .download-note.show, .gate-note.show { display: block; }
+  .download-note { background: rgba(52, 211, 153, 0.12); border: 1px solid var(--green); color: var(--green); }
+  .gate-note { background: rgba(245, 185, 66, 0.12); border: 1px solid var(--gold); color: var(--gold); }
+
+  /* Download options (shown after a valid licence unlocks Download) */
+  .download-options { display: none; margin: 0 auto 24px; max-width: 640px; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .download-options.show { display: grid; }
+  .download-option { display: flex; align-items: center; gap: 12px; text-align: left; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; color: var(--text); font-family: inherit; font-size: 1rem; cursor: pointer; text-decoration: none; }
+  .download-option:hover { border-color: var(--accent); }
+  .download-option .opt-icon { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 10px; background: rgba(138, 95, 255, 0.15); display: flex; align-items: center; justify-content: center; }
+  .download-option .opt-icon svg { width: 22px; height: 22px; color: var(--accent2); }
+  .download-option b { display: block; font-size: 1rem; }
+  .download-option small { display: block; color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
+  @media (max-width: 700px) { .download-options { grid-template-columns: 1fr; } }
+
+  /* How it works */
+  .how-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .step { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px 18px; text-align: center; }
+  .step-num { width: 38px; height: 38px; margin: 0 auto 12px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; }
+  .step h3 { font-size: 1.05rem; margin-bottom: 4px; }
+  .step p { color: var(--muted); font-size: 0.95rem; }
+  @media (max-width: 700px) { .how-steps { grid-template-columns: 1fr; } }
+
+  /* Suggestion prompts */
+  .prompt-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .prompt-chip { padding: 11px 18px; border-radius: 999px; font-size: 0.95rem; cursor: pointer; background: var(--card); border: 1px solid var(--border); color: var(--text); font-family: inherit; }
+  .prompt-chip:hover { border-color: var(--accent); }
+  .prompt-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .prompt-answer { display: none; padding: 14px 16px; border-radius: 10px; background: rgba(138, 95, 255, 0.12); border: 1px solid var(--accent); font-size: 0.98rem; }
+  .prompt-answer.show { display: block; }
+
+  /* Clickable feature cards */
+  .feature-card { cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease; }
+  .feature-card:hover, .feature-card:focus-visible { transform: translateY(-2px); border-color: var(--accent); outline: none; }
+  .feature-card .icon svg { width: 28px; height: 28px; color: var(--accent2); }
+  .card-hint { margin-top: 12px; font-size: 0.85rem; color: var(--accent2); }
+
+  /* Plan icons + highlight */
+  .plan-icon { width: 46px; height: 46px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; background: var(--card2); border: 1px solid var(--border); border-radius: 12px; }
+  .plan-icon svg { width: 24px; height: 24px; color: var(--accent2); }
+  .plan.highlight { animation: planPulse 1.2s ease 2; border-color: var(--accent); }
+  @keyframes planPulse { 0%, 100% { box-shadow: 0 0 0 1px var(--accent); } 50% { box-shadow: 0 0 0 6px rgba(138, 95, 255, 0.35); } }
+  .plan-answer { display: none; max-width: 720px; margin: 0 auto 18px; padding: 13px 16px; border-radius: 10px; background: rgba(138, 95, 255, 0.12); border: 1px solid var(--accent); font-size: 0.98rem; text-align: center; }
+  .plan-answer.show { display: block; }
+
+  /* Buttons with icons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn svg { width: 18px; height: 18px; }
+  .hero .btn { padding: 16px 32px; font-size: 1.1rem; }
+
+  /* Chatbot */
+  .chat-fab {
+    position: fixed; right: 20px; bottom: 20px; z-index: 300;
+    width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer;
+    background: var(--accent); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  }
+  .chat-fab:hover { opacity: 0.92; }
+  .chat-fab svg { width: 28px; height: 28px; }
+  .chat-panel {
+    position: fixed; right: 20px; bottom: 92px; z-index: 300;
+    width: 370px; max-width: calc(100vw - 40px);
+    height: 520px; max-height: calc(100vh - 140px);
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: none; flex-direction: column; overflow: hidden;
+  }
+  .chat-panel.open { display: flex; }
+  .chat-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 14px 16px; background: var(--card); border-bottom: 1px solid var(--border);
+  }
+  .chat-header h3 { font-size: 1.05rem; }
+  .chat-header span { color: var(--muted); font-size: 0.85rem; display: block; }
+  .chat-close {
+    background: none; border: none; color: var(--muted);
+    font-size: 1.6rem; line-height: 1; cursor: pointer; padding: 4px 8px;
+  }
+  .chat-close:hover { color: var(--text); }
+  .chat-messages {
+    flex: 1; overflow-y: auto; padding: 14px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .msg {
+    max-width: 85%; padding: 10px 13px; border-radius: 12px;
+    font-size: 0.95rem; line-height: 1.5; white-space: pre-line;
+  }
+  .msg.bot { background: var(--card); border: 1px solid var(--border); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .msg.user { background: var(--accent); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .chat-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 14px 12px; }
+  .chat-chip {
+    padding: 7px 12px; border-radius: 999px; font-size: 0.85rem; cursor: pointer;
+    background: var(--card); border: 1px solid var(--border); color: var(--text); font-family: inherit;
+  }
+  .chat-chip:hover { border-color: var(--accent); }
+  .chat-input-row { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--border); }
+  .chat-input-row input {
+    flex: 1; min-width: 0; padding: 11px 13px; border-radius: 10px; font-size: 0.95rem;
+    background: var(--card); border: 1px solid var(--border); color: var(--text);
+  }
+  .chat-input-row input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+  .chat-send {
+    background: var(--accent); color: #fff; border: none; border-radius: 10px;
+    padding: 0 16px; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+  }
+  .chat-send:hover { opacity: 0.92; }
+  @media (max-width: 480px) {
+    .chat-panel { right: 12px; bottom: 88px; width: calc(100vw - 24px); height: 65vh; }
+    .chat-fab { right: 16px; bottom: 16px; }
+  }
+
+  /* Avatar guide — Opi */
+  .guide-wrap {
+    position: fixed; left: 16px; bottom: 16px; z-index: 290;
+    display: flex; align-items: flex-end; gap: 10px;
+    max-width: min(440px, calc(100vw - 24px));
+    transition: transform 0.7s ease;
+  }
+  .guide-wrap.hidden { display: none; }
+  .guide-avatar-box { position: relative; flex: 0 0 auto; }
+  .guide-avatar {
+    width: 76px; height: 76px; border: none; background: none;
+    cursor: pointer; padding: 0; display: block;
+  }
+  .guide-avatar svg { width: 76px; height: 76px; display: block; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5)); animation: guideFloat 3s ease-in-out infinite; }
+  @keyframes guideFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  .guide-wrap.bob .guide-avatar { animation: guideBob 0.3s ease-in-out infinite alternate; }
+  @keyframes guideBob { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+  .avatar-eyes { transform-box: fill-box; transform-origin: center; animation: guideBlink 4.5s infinite; }
+  @keyframes guideBlink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+  .guide-hide {
+    position: absolute; top: -4px; right: -4px; width: 22px; height: 22px;
+    border-radius: 50%; border: 1px solid var(--border); background: var(--card);
+    color: var(--muted); font-size: 0.9rem; line-height: 1; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; padding: 0; font-family: inherit;
+  }
+  .guide-hide:hover { color: var(--text); }
+  .guide-bubble {
+    flex: 1; min-width: 0; background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 16px; padding: 14px 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    position: relative; font-size: 0.95rem; line-height: 1.5;
+  }
+  .guide-bubble.hidden { display: none; }
+  .guide-bubble p { margin-bottom: 10px; white-space: pre-line; }
+  .guide-bubble p:last-child { margin-bottom: 0; }
+  .guide-close {
+    position: absolute; top: 4px; right: 8px; background: none; border: none;
+    color: var(--muted); font-size: 1.5rem; line-height: 1; cursor: pointer; padding: 2px 6px;
+  }
+  .guide-close:hover { color: var(--text); }
+  .guide-name { display: block; font-weight: 700; color: var(--accent2); font-size: 0.85rem; margin-bottom: 4px; padding-right: 26px; }
+  .guide-opts { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
+  .guide-opt {
+    padding: 7px 12px; border-radius: 999px; font-size: 0.88rem; cursor: pointer;
+    background: var(--card); border: 1px solid var(--border); color: var(--text); font-family: inherit;
+  }
+  .guide-opt:hover { border-color: var(--accent); }
+  .guide-btn {
+    display: inline-block; background: var(--accent); color: #fff; border: none; border-radius: 10px;
+    padding: 9px 16px; font-weight: 700; font-size: 0.92rem; cursor: pointer; font-family: inherit; margin: 2px 6px 2px 0;
+  }
+  .guide-btn:hover { opacity: 0.92; }
+  .guide-btn.ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .guide-ask { display: flex; gap: 8px; margin-top: 10px; }
+  .guide-ask input {
+    flex: 1; min-width: 0; padding: 9px 11px; border-radius: 10px; font-size: 0.92rem;
+    background: var(--card); border: 1px solid var(--border); color: var(--text); font-family: inherit;
+  }
+  .guide-ask input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+  .guide-ask button {
+    background: var(--accent); color: #fff; border: none; border-radius: 10px;
+    padding: 0 14px; font-weight: 700; font-size: 0.9rem; cursor: pointer; font-family: inherit;
+  }
+  .guide-launcher {
+    position: fixed; left: 16px; bottom: 16px; z-index: 290; display: none;
+    align-items: center; gap: 8px; background: var(--accent); color: #fff; border: none;
+    border-radius: 999px; padding: 11px 18px; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.45); font-family: inherit;
+  }
+  .guide-launcher.show { display: inline-flex; }
+  .guide-launcher svg { width: 18px; height: 18px; }
+  @media (max-width: 600px) {
+    .guide-wrap { flex-direction: column-reverse; align-items: flex-start; gap: 6px; left: 12px; bottom: 12px; }
+    .guide-avatar, .guide-avatar svg { width: 64px; height: 64px; }
+    .guide-bubble { max-width: calc(100vw - 24px); }
+    .guide-launcher { left: 12px; bottom: 12px; }
+  }
+
+  footer {
+    border-top: 1px solid var(--border); margin-top: 60px; padding: 26px 16px;
+    text-align: center; color: var(--muted); font-size: 0.9rem;
+  }
+</style>
+<style id="app-native-tweaks">#installAppBtn,.install-hint{display:none!important}</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a class="logo" href="#home"><span class="logo-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span> OpiesEyes</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
+    <nav id="mainNav">
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#models">Models</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#tutorials">Tutorials</a>
+      <a href="#updates">Updates</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#phonetools">Phone Tools</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Home / Hero -->
+  <section class="hero" id="home">
+    <h1>OpiesEyes<br><span>Professional Phone Repair, Flashing &amp; Unlocking</span></h1>
+    <p class="lead">OpiesEyes is the all-in-one servicing tool for mobile technicians — remove FRP, factory reset, read and write firmware, and unlock phones across all major brands.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#pricing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 3.5h2.2l2.4 12h9.9l2-8.5H7"/></svg> Buy a Licence</a>
+      <button class="btn btn-ghost" id="downloadBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M6.5 10L12 15.5 17.5 10"/><path d="M4 20.5h16"/></svg> Download</button>
+      <button class="btn btn-ghost" id="installAppBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 7v6"/><path d="M9.5 10.5L12 13l2.5-2.5"/></svg> Install app</button>
+    </div>
+    <p class="install-hint">Tip: you can also install OpiesEyes from your browser menu — look for “Install app” or “Add to Home screen”.</p>
+    <div class="download-note" id="downloadNote"></div>
+    <div class="download-options" id="downloadOptions">
+      <a class="download-option" href="https://dl.server-tsm.com/share/TnzXCLFSd8BaiWW0RshaWDvKjxaVCXlK" target="_blank" rel="noopener">
+        <span class="opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></span>
+        <span><b>Download for Windows</b><small>The repair tool for your Windows PC</small></span>
+      </a>
+      <button class="download-option" id="downloadInstallPhone" type="button">
+        <span class="opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 7v6"/><path d="M9.5 10.5L12 13l2.5-2.5"/></svg></span>
+        <span><b>Install on this phone</b><small>Add the OpiesEyes app to this phone</small></span>
+      </button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>282,000+</b><span>Downloads</span></div>
+      <div class="stat"><b>50,000+</b><span>Customers</span></div>
+      <div class="stat"><b>2,792+</b><span>Supported Models</span></div>
+    </div>
+    <div class="premium-strip" style="margin-top: 28px; margin-bottom: 0;"><b>Premium service</b> — personal support from a real technician, fast help when you need it, and a tool that just works.</div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how">
+    <h2>How It Works</h2>
+    <p class="section-sub">Three simple steps — no setup headaches.</p>
+    <div class="how-steps">
+      <div class="step"><div class="step-num">1</div><h3>Choose a plan</h3><p>Pick Basic, Pro or Ultimate — whatever fits your work.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>Get your licence key</h3><p>Request a licence and we will send your key.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Download &amp; start repairing</h3><p>Enter your key, download OpiesEyes and get to work.</p></div>
+    </div>
+  </section>
+
+  <!-- What do you need to do? -->
+  <section id="prompts">
+    <h2>What Do You Need to Do?</h2>
+    <p class="section-sub">Tap a job — we will show you which plan covers it.</p>
+    <div class="prompt-chips">
+      <button class="prompt-chip" type="button" data-plan="basic" data-answer="Remove FRP is in Basic, Pro and Ultimate — from $99.">Remove FRP</button>
+      <button class="prompt-chip" type="button" data-plan="basic" data-answer="Factory reset is in Basic, Pro and Ultimate — from $99.">Factory reset a phone</button>
+      <button class="prompt-chip" type="button" data-plan="pro" data-answer="Flashing firmware is in Pro and Ultimate — from $199.">Flash new firmware</button>
+      <button class="prompt-chip" type="button" data-plan="ultimate" data-answer="Removing KG lock is in Ultimate only — $349.">Remove KG lock</button>
+      <button class="prompt-chip" type="button" data-plan="ultimate" data-answer="Changing the serial number is in Ultimate only — $349.">Change serial number</button>
+      <button class="prompt-chip" type="button" data-plan="pro" data-answer="EDL mode is in Pro and Ultimate — from $199.">Fix a phone stuck in EDL mode</button>
+    </div>
+    <div class="prompt-answer" id="promptAnswer"></div>
+  </section>
+
+  <!-- 2. Features -->
+  <section id="features">
+    <h2>Features</h2>
+    <p class="section-sub">Everything a phone technician needs, in one tool.</p>
+    <div class="grid">
+      <div class="card feature-card" data-plan="basic" tabindex="0" role="button"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.9-1.2"/></svg></div><h3>Remove FRP</h3><p>Remove Factory Reset Protection via Test Point, EDL and Preloader modes on supported models.</p><div class="card-hint">Included in Basic — tap to view plans</div></div>
+      <div class="card feature-card" data-plan="basic" tabindex="0" role="button"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></div><h3>Factory Reset</h3><p>Factory reset locked phones safely, including via Test Point and Brom/Preloader methods.</p><div class="card-hint">Included in Basic — tap to view plans</div></div>
+      <div class="card feature-card" data-plan="pro" tabindex="0" role="button"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div><h3>Read &amp; Write Firmware</h3><p>Read and write firmware, scatter files and XML firmware on MTK, Qualcomm and Samsung devices.</p><div class="card-hint">Included in Pro — tap to view plans</div></div>
+      <div class="card feature-card" data-plan="ultimate" tabindex="0" role="button"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M4 4l16 16"/></svg></div><h3>Remove KG Lock &amp; MDM</h3><p>Remove Knox Guard lock and Mobile Device Management locks on supported Samsung and other models.</p><div class="card-hint">Included in Ultimate — tap to view plans</div></div>
+      <div class="card feature-card" data-plan="ultimate" tabindex="0" role="button"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg></div><h3>Change Serial Number</h3><p>Change the serial number on supported Samsung devices via MTP mode.</p><div class="card-hint">Included in Ultimate — tap to view plans</div></div>
+      <div class="card feature-card" data-plan="pro" tabindex="0" role="button"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></div><h3>EDL / Preloader / Brom Modes</h3><p>Full support for EDL, Preloader and Brom modes across Samsung, Huawei, Xiaomi, Infinix and more.</p><div class="card-hint">Included in Pro — tap to view plans</div></div>
+      <div class="card feature-card" data-plan="pro" tabindex="0" role="button"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></div><h3>Test Point Methods</h3><p>Test Point guides and methods for FRP removal and factory reset on the latest models.</p><div class="card-hint">Included in Pro — tap to view plans</div></div>
+      <div class="card feature-card" data-plan="basic" tabindex="0" role="button"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3"/><path d="M12 15h5"/></svg></div><h3>ADB Tools</h3><p>ADB tools including Device Controller, custom profiles, It Admin Remove, and Reboot to Meta mode.</p><div class="card-hint">Included in Basic — tap to view plans</div></div>
+      <div class="card feature-card" data-plan="pro" tabindex="0" role="button"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 11.5l2 2 4-4.5"/></svg></div><h3>Latest Security Patches</h3><p>Regular updates with support for the newest security patches and newly released models.</p><div class="card-hint">Included in Pro — tap to view plans</div></div>
+    </div>
+  </section>
+
+  <!-- 3. Supported brands and models -->
+  <section id="models">
+    <h2>Supported Brands &amp; Models</h2>
+    <p class="section-sub">Over 2,792 models supported. Search for your model below, or tap a brand to filter.</p>
+    <input class="search-box" id="modelSearch" type="search" placeholder="Search a model, e.g. Galaxy A15, Redmi Note 11, Honor X40&hellip;" aria-label="Search models">
+    <div class="brand-chips" id="brandChips"></div>
+    <div class="result-count" id="resultCount"></div>
+    <div id="modelGroups"></div>
+    <p class="no-results" id="noResults">No models match your search. Try a different model name, or contact us and we will check it for you.</p>
+  </section>
+
+  <!-- 4. Pricing -->
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <p class="section-sub">Pick the plan that suits you. Cheaper plans include fewer features — Ultimate unlocks everything.</p>
+    <div class="gate-note" id="gateNote">A paid licence is required to download OpiesEyes. Choose a plan below, then enter your licence key in the Licence Dashboard.</div>
+    <div class="plan-answer" id="planAnswer"></div>
+    <div class="pricing">
+      <div class="plan" id="plan-basic">
+        <div class="plan-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.78 7.78 5.5 5.5 0 0 1 7.78-7.78zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></div>
+        <h3>Basic</h3>
+        <div class="price">$99 <span>/ 3 months</span></div>
+        <ul>
+          <li>Remove FRP</li>
+          <li>Factory Reset</li>
+          <li>ADB tools</li>
+          <li>All updates while active</li>
+          <li class="service">Standard email support</li>
+        </ul>
+        <button class="btn btn-primary" data-plan="Basic — 3 months — $99"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.78 7.78 5.5 5.5 0 0 1 7.78-7.78zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg> Request Licence</button>
+      </div>
+      <div class="plan" id="plan-pro">
+        <div class="plan-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <h3>Pro</h3>
+        <div class="price">$199 <span>/ 6 months</span></div>
+        <ul>
+          <li>Everything in Basic</li>
+          <li>Read &amp; write firmware</li>
+          <li>EDL / Preloader / Brom modes</li>
+          <li>Test Point methods</li>
+          <li>Support for the latest security patches</li>
+          <li class="service">Priority support + setup help</li>
+        </ul>
+        <button class="btn btn-primary" data-plan="Pro — 6 months — $199"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.78 7.78 5.5 5.5 0 0 1 7.78-7.78zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg> Request Licence</button>
+      </div>
+      <div class="plan featured" id="plan-ultimate">
+        <span class="badge">Best Value</span>
+        <div class="plan-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5L7.5 11 12 5l4.5 6L21 8.5 19.5 17h-15L3 8.5z"/><path d="M5 21h14"/></svg></div>
+        <h3>Ultimate</h3>
+        <div class="price">$349 <span>/ 12 months</span></div>
+        <ul>
+          <li>Everything in Pro</li>
+          <li>Remove KG Lock &amp; MDM</li>
+          <li>Change serial number</li>
+          <li class="service">Priority support, personal 1-on-1 onboarding, early access to new features</li>
+        </ul>
+        <button class="btn btn-primary" data-plan="Ultimate — 12 months — $349"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.78 7.78 5.5 5.5 0 0 1 7.78-7.78zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg> Request Licence</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Tutorials -->
+  <section id="tutorials">
+    <h2>Tutorials</h2>
+    <p class="section-sub">Step-by-step video guides for the most common jobs.</p>
+    <div class="grid">
+      <div class="card tut-card"><span class="tag">FRP</span><h3>Remove FRP via Test Point</h3><p>How to remove Factory Reset Protection using the Test Point method on Samsung and other brands.</p><div class="dur">Video tutorial</div></div>
+      <div class="card tut-card"><span class="tag">Reset</span><h3>Factory Reset with Preloader Mode</h3><p>Factory reset a locked phone with Preloader / Brom mode, including the two-method fallback.</p><div class="dur">Video tutorial</div></div>
+      <div class="card tut-card"><span class="tag">Firmware</span><h3>Read and Write Firmware</h3><p>Reading scatter and XML firmware, and writing firmware safely back to the device.</p><div class="dur">Video tutorial</div></div>
+      <div class="card tut-card"><span class="tag">Lock</span><h3>Remove KG Lock</h3><p>Removing the Knox Guard lock on supported Samsung models, step by step.</p><div class="dur">Video tutorial</div></div>
+      <div class="card tut-card"><span class="tag">Device</span><h3>Change Serial Number</h3><p>Changing the serial number on supported Samsung devices via MTP mode.</p><div class="dur">Video tutorial</div></div>
+      <div class="card tut-card"><span class="tag">EDL</span><h3>EDL Mode: The Basics</h3><p>What EDL mode is, when to use it, and how to connect a phone in EDL mode.</p><div class="dur">Video tutorial</div></div>
+    </div>
+  </section>
+
+  <!-- 6. Updates / Changelog -->
+  <section id="updates">
+    <h2>Updates</h2>
+    <p class="section-sub">The latest version is <strong>V2.0.4</strong>. OpiesEyes is updated regularly with new models and methods.</p>
+    <div class="version">
+      <h3>OpiesEyes V2.0.4</h3>
+      <div class="date">9 April 2025</div>
+      <ul>
+        <li>Added Samsung Preloader / Brom V6 — Remove FRP and Factory Reset via Test Point for Galaxy A24, A15 5G, A16, F06, M55 5G, M15 and the Tab S9 series.</li>
+        <li>Added Huawei EDL updates — Remove FRP, factory reset, and read/write XML firmware for Honor and Huawei models.</li>
+        <li>Added Infinix Preloader / Brom V6 — Remove FRP and factory reset for MT6789, MT6835, MT6855, MT6895, MT6896 and MT6983 chips.</li>
+        <li>Added It Admin Remove via ADB mode, Reboot to Meta and Remove MDM for Infinix, Tecno and Itel.</li>
+      </ul>
+    </div>
+    <div class="version">
+      <h3>OpiesEyes V2.0.3</h3>
+      <div class="date">1 April 2025</div>
+      <ul><li>Improvements and optimisation update.</li></ul>
+    </div>
+    <div class="version">
+      <h3>OpiesEyes V2.0.2</h3>
+      <div class="date">27 March 2025</div>
+      <ul><li>Improvements and optimisation update.</li></ul>
+    </div>
+    <div class="version">
+      <h3>OpiesEyes V2.0.1</h3>
+      <div class="date">23 March 2025</div>
+      <ul><li>Added Honor Preloader AUTH / Brom (MT6768) — Remove FRP, factory reset, read and write scatter for Honor X6b and Honor Play 20 Pro.</li></ul>
+    </div>
+    <div class="version">
+      <h3>OpiesEyes V2.0.0</h3>
+      <div class="date">22 March 2025</div>
+      <ul>
+        <li>Added Samsung 2025 EDL models — Remove KG, FRP, factory reset, fix MDM, read/write XML firmware and change SN.</li>
+        <li>Added Honor Preloader AUTH (MT6765) and TCL Qualcomm models via EDL mode.</li>
+        <li>Added Exploit FRP MTP-Browser Bypass for many brands.</li>
+      </ul>
+    </div>
+    <div class="version">
+      <h3>OpiesEyes V1.1.9</h3>
+      <div class="date">10 March 2025</div>
+      <ul>
+        <li>Added Samsung 2025 EDL models, Honor Preloader AUTH (MT6833), Xiaomi Proloader Auth and Xiaomi EDL Bypass.</li>
+        <li>Added Direct Unlock for Realme Tiger T612 / T616 models.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. Licence Dashboard -->
+  <section id="dashboard">
+    <h2>Licence Dashboard</h2>
+    <p class="section-sub">Check your licence status. Enter your licence key below.</p>
+    <div class="dash-box">
+      <div class="dash-row">
+        <input id="licenceKey" type="text" placeholder="Enter your licence key, e.g. OE-XXXX-XXXX-XXXX" aria-label="Licence key">
+        <button class="btn btn-primary" id="checkLicence">Check Licence</button>
+      </div>
+      <div class="licence-result" id="licenceResult">
+        <div>Status: <span class="status" id="licStatus">—</span></div>
+        <dl>
+          <dt>Licence key</dt><dd id="licKeyOut"></dd>
+          <dt>Plan</dt><dd id="licPlan"></dd>
+          <dt>Expiry date</dt><dd id="licExpiry"></dd>
+        </dl>
+        <p id="licMessage"></p>
+        <button class="licence-remove" id="removeLicence" type="button">Remove licence</button>
+      </div>
+      <p class="demo-note">Licence keys are checked against the OpiesEyes licence server.</p>
+    </div>
+  </section>
+
+  <!-- Phone Tools (Android app only) -->
+  <section id="phonetools">
+    <h2>Phone Tools</h2>
+    <p class="section-sub">Service another phone from this phone, over a USB OTG cable. No Windows PC needed for these tools.</p>
+    <div class="pt-box" id="ptNotApp" style="display:none">
+      <h3>Only in the Android app</h3>
+      <p>Phone Tools works in the OpiesEyes Android app, where it can talk to another phone over USB. Open this page in the app to use it.</p>
+    </div>
+    <div class="pt-box" id="ptApp" style="display:none">
+      <h3>1. Connect a phone (ADB)</h3>
+      <p>Plug the target phone into this phone with a USB OTG adapter and a USB cable. On the target phone, turn on USB debugging (Settings &gt; Developer options &gt; USB debugging). The first time, the target phone will ask you to allow USB debugging — tap Allow.</p>
+      <div class="pt-row">
+        <button class="btn btn-primary" id="ptConnect" type="button">Connect phone</button>
+        <button class="btn btn-ghost" id="ptDisconnect" type="button">Disconnect</button>
+        <button class="btn btn-ghost" id="ptListUsb" type="button">List USB devices</button>
+      </div>
+      <div class="pt-status" id="ptAdbStatus">Not connected.</div>
+      <div class="pt-row">
+        <button class="btn btn-ghost" id="ptInfo" type="button">Show device info</button>
+        <button class="btn btn-ghost" id="ptFrp" type="button">Check setup / FRP state</button>
+      </div>
+      <div class="pt-row">
+        <button class="btn btn-ghost" id="ptReboot" type="button">Reboot phone</button>
+        <button class="btn btn-ghost" id="ptRebootRecovery" type="button">Reboot to recovery</button>
+        <button class="btn btn-ghost" id="ptRebootBootloader" type="button">Reboot to bootloader</button>
+      </div>
+      <p class="demo-note">Factory reset: tap “Reboot to recovery”, then on the target phone use the volume keys to choose “Wipe data / factory reset” and confirm with the power button. The app does not wipe a phone by itself.</p>
+    </div>
+    <div class="pt-box" id="ptFlash" style="display:none">
+      <h3>2. Flash tools (low-level modes)</h3>
+      <p>For phones that will not start normally. These tools talk directly to the phone's download mode over USB. Windows drivers are not used — the protocol code runs inside this app.</p>
+      <h3>Qualcomm EDL (9008) — Sahara + Firehose</h3>
+      <p>For Qualcomm phones in EDL mode. You need the programmer file (.mbn / .elf) for the exact phone model, from a legitimate source. Without the right programmer, flashing cannot proceed. Flashing the wrong file to the wrong partition can brick a phone.</p>
+      <div class="pt-row">
+        <button class="btn btn-ghost" id="ptEdlDetect" type="button">Detect EDL phone</button>
+        <button class="btn btn-ghost" id="ptEdlConnect" type="button">Connect to EDL phone</button>
+      </div>
+      <div class="pt-status" id="ptEdlStatus">No EDL phone detected.</div>
+      <label class="pt-field">Programmer file (.mbn / .elf) for this exact phone model
+        <input type="file" id="ptProgrammerFile" accept=".mbn,.elf,.bin">
+      </label>
+      <div class="pt-row">
+        <button class="btn btn-primary" id="ptEdlLoad" type="button">Load programmer</button>
+        <button class="btn btn-ghost" id="ptEdlConfigure" type="button">Configure storage</button>
+        <button class="btn btn-ghost" id="ptEdlStorage" type="button">Storage info</button>
+      </div>
+      <label class="pt-field">Partition label (e.g. boot, recovery, modem)
+        <input type="text" id="ptPartLabel" placeholder="boot">
+      </label>
+      <label class="pt-field">Start sector
+        <input type="number" id="ptPartStart" placeholder="0" min="0">
+      </label>
+      <label class="pt-field">Sector count (partition size in 512-byte sectors)
+        <input type="number" id="ptPartCount" placeholder="0" min="0">
+      </label>
+      <label class="pt-field">Partition image file (must match the partition size exactly)
+        <input type="file" id="ptImageFile">
+      </label>
+      <div class="pt-row">
+        <button class="btn btn-ghost" id="ptEdlProgram" type="button">Write partition</button>
+        <button class="btn btn-ghost" id="ptEdlRead" type="button">Dump partition</button>
+        <button class="btn btn-ghost" id="ptEdlErase" type="button">Erase partition</button>
+        <button class="btn btn-ghost" id="ptEdlReset" type="button">Reboot phone</button>
+      </div>
+      <div class="pt-status" id="ptEdlResult"></div>
+      <div class="pt-warn">This is low-level flashing. It has been implemented in the app but has not been tested end-to-end on a real phone in EDL mode. Only use firmware and programmer files made for the exact phone model, from a legitimate source.</div>
+      <h3>MediaTek (Preloader / Brom)</h3>
+      <p>Detection works. Flashing is not available in this version: it needs the signed DA file for the exact phone model plus the full DA protocol, which is not implemented yet.</p>
+      <div class="pt-row">
+        <button class="btn btn-ghost" id="ptMtkDetect" type="button">Detect MediaTek phone</button>
+      </div>
+      <div class="pt-status" id="ptMtkStatus">No MediaTek phone detected.</div>
+      <h3>SPD / Unisoc</h3>
+      <p>Detection works. Flashing is not available: the SPD download protocol is not openly documented and needs the maker's loader for the exact phone model. SPD flashing still needs the official SPD tool on a Windows PC.</p>
+      <div class="pt-row">
+        <button class="btn btn-ghost" id="ptSpdDetect" type="button">Detect SPD phone</button>
+      </div>
+      <div class="pt-status" id="ptSpdStatus">No SPD phone detected.</div>
+    </div>
+  </section>
+
+  <!-- 8. Contact / Support -->
+  <section id="contact">
+    <h2>Contact &amp; Support</h2>
+    <p class="section-sub">Questions about a licence, a model, or a repair? Send us a message.</p>
+    <form class="contact-form" id="contactForm">
+      <label for="cName">Name</label>
+      <input id="cName" name="name" type="text" required placeholder="Your name">
+      <label for="cEmail">Email</label>
+      <input id="cEmail" name="email" type="email" required placeholder="you@example.com">
+      <label for="cMsg">Message</label>
+      <textarea id="cMsg" name="message" required placeholder="How can we help?"></textarea>
+      <button class="btn btn-primary" type="submit">Send Message</button>
+      <div class="form-ok" id="formOk">Thanks — your message has been received. We will get back to you soon.</div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  OpiesEyes &middot; Professional phone repair, flashing &amp; unlocking
+</footer>
+
+<!-- Chatbot -->
+<button class="chat-fab" id="chatFab" type="button" aria-label="Open chat">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="OpiesEyes Assistant chat">
+  <div class="chat-header">
+    <div><h3>OpiesEyes Assistant</h3><span>Ask about pricing, plans and features</span></div>
+    <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">&times;</button>
+  </div>
+  <div class="chat-messages" id="chatMessages"></div>
+  <div class="chat-chips" id="chatChips"></div>
+  <div class="chat-input-row">
+    <input id="chatInput" type="text" placeholder="Type your question&hellip;" aria-label="Type your question" autocomplete="off">
+    <button class="chat-send" id="chatSend" type="button">Send</button>
+  </div>
+</div>
+
+<!-- Avatar guide — Opi -->
+<div class="guide-wrap" id="guideWrap">
+  <div class="guide-avatar-box">
+    <button class="guide-avatar" id="guideAvatar" type="button" aria-label="Open the OpiesEyes guide">
+      <svg viewBox="0 0 96 96" aria-hidden="true">
+        <line x1="48" y1="12" x2="48" y2="24" stroke="#a78bff" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="48" cy="9" r="4.5" fill="#f5b942"/>
+        <rect x="10" y="40" width="7" height="14" rx="3.5" fill="#a78bff"/>
+        <rect x="79" y="40" width="7" height="14" rx="3.5" fill="#a78bff"/>
+        <rect x="17" y="24" width="62" height="46" rx="15" fill="#8A5FFF"/>
+        <rect x="25" y="32" width="46" height="30" rx="9" fill="#12121f"/>
+        <g class="avatar-eyes">
+          <circle cx="39" cy="46" r="5" fill="#fff"/>
+          <circle cx="57" cy="46" r="5" fill="#fff"/>
+          <circle cx="40.5" cy="47.5" r="2" fill="#12121f"/>
+          <circle cx="58.5" cy="47.5" r="2" fill="#12121f"/>
+        </g>
+        <path d="M41 54 q7 5 14 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <rect x="30" y="72" width="36" height="18" rx="8" fill="#22223a" stroke="#8A5FFF" stroke-width="2"/>
+        <path d="M50 74.5 L44.5 81 h4.5 L47.5 87.5 L53.5 80 h-4.5 z" fill="#f5b942"/>
+      </svg>
+    </button>
+    <button class="guide-hide" id="guideHide" type="button" aria-label="Hide guide" title="Hide guide">&times;</button>
+  </div>
+  <div class="guide-bubble" id="guideBubble" role="dialog" aria-label="OpiesEyes guide">
+    <button class="guide-close" id="guideClose" type="button" aria-label="Close guide">&times;</button>
+    <span class="guide-name">Opi &mdash; your OpiesEyes guide</span>
+    <div id="guideBody"></div>
+  </div>
+</div>
+<button class="guide-launcher" id="guideLauncher" type="button">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
+  Guide me
+</button>
+
+<script id="chatbot-logic">
+// OpiesEyes Assistant — rule-based FAQ bot. Client-side only: no backend, no API, no cost.
+// Pure function (no DOM access) so it can be tested on its own.
+function chatbotReply(input) {
+  var msg = (input || '').toLowerCase().trim();
+  var PLANS = 'Basic — $99 for 3 months, Pro — $199 for 6 months, and Ultimate — $349 for 12 months. Ultimate is the best value.';
+
+  // Greeting
+  if (/\b(hi|hello|hey)\b/.test(msg) || msg.indexOf('good morning') !== -1 || msg.indexOf('good afternoon') !== -1 || msg.indexOf('good evening') !== -1) {
+    return 'Hi there! I\'m the OpiesEyes Assistant. I can help with pricing, plans, features, supported phones and buying a licence. Tap a suggestion below or type your question.';
+  }
+
+  // Price / cost
+  if (/price|pricing|cost|how much|charge|expensive|cheap/.test(msg)) {
+    return 'Here are the licence plans:\n' + PLANS + '\nCheaper plans include fewer features — Ultimate unlocks everything.';
+  }
+
+  // Buying a licence
+  if (/buy|purchase|order|sign up|get a licen[cs]e|how do i get/.test(msg)) {
+    return 'To buy a licence: choose a plan in the Pricing section, tap "Request Licence" (it fills in the contact form for you), and send the message. We will send you your licence key, then enter it in the Licence Dashboard to activate it.';
+  }
+
+  // KG lock / MDM / serial number -> Ultimate only
+  if (/kg|mdm|serial/.test(msg)) {
+    return 'Removing KG lock and MDM, and changing the serial number, are in Ultimate only — $349 for 12 months.';
+  }
+
+  // Firmware / flashing / EDL / Brom / Preloader / Test Point -> Pro and Ultimate
+  if (/firmware|flash|edl|brom|preloader|test point/.test(msg)) {
+    return 'Reading and writing firmware, and EDL / Preloader / Brom modes, are in Pro and Ultimate — from $199 for 6 months.';
+  }
+
+  // FRP / factory reset -> Basic and up
+  if (/frp|factory reset/.test(msg)) {
+    return 'Removing FRP and factory reset are in Basic, Pro and Ultimate — from $99 for 3 months.';
+  }
+
+  // Which plan (generic — no specific feature mentioned)
+  if (/which plan|what plan|which licen[cs]e/.test(msg)) {
+    return 'It depends on the job:\n- Remove FRP or factory reset: Basic, Pro or Ultimate — from $99.\n- Flash firmware or use EDL mode: Pro or Ultimate — from $199.\n- Remove KG lock or change the serial number: Ultimate only — $349.\nTap a suggestion below and I will point you to the right plan.';
+  }
+
+  // Features
+  if (/feature|what can|what does it do|capabilit/.test(msg)) {
+    return 'OpiesEyes can: Remove FRP, factory reset, read and write firmware, remove KG Lock & MDM, change the serial number, work in EDL / Preloader / Brom modes, use Test Point methods, run ADB tools, and it supports the latest security patches. See the Features section for the full list.';
+  }
+
+  // Download
+  if (/download|install|get the tool/.test(msg)) {
+    return 'A paid licence is required. Enter your licence key in the Licence Dashboard first, then tap Download and choose: "Download for Windows" for the repair tool on your Windows PC, or "Install on this phone" to add the OpiesEyes app to this phone.';
+  }
+
+  // Brands / models
+  if (/brand|model|supported|phone|device|samsung|huawei|xiaomi|oppo|realme|vivo|infinix|tecno|motorola|honor|oneplus|nokia/.test(msg)) {
+    return 'OpiesEyes supports Samsung, Huawei, Xiaomi, Oppo, Realme, Vivo, Infinix, Tecno, Motorola, Honor, OnePlus and Nokia — over 2,792 models. You can search for your model in the Supported Brands & Models section on this page.';
+  }
+
+  // Support / contact
+  if (/support|help|contact|talk to|human|agent/.test(msg)) {
+    return 'Support depends on your plan: Basic includes standard email support, while Pro and Ultimate include priority support (Ultimate also includes personal 1-on-1 onboarding). For anything else, use the Contact form at the bottom of this page and the team will get back to you.';
+  }
+
+  // Tutorials
+  if (/tutorial|video|guide|how to use|learn/.test(msg)) {
+    return 'There are step-by-step video tutorials in the Tutorials section on this page — including Remove FRP via Test Point, factory reset with Preloader mode, reading and writing firmware, and EDL mode basics.';
+  }
+
+  // Updates / version
+  if (/update|version|latest/.test(msg)) {
+    return 'The latest version is OpiesEyes V2.0.4 (9 April 2025), with new models and methods added regularly. You can see the full changelog in the Updates section. Every plan includes all updates while it is active.';
+  }
+
+  // Licence dashboard / key check
+  if (/licen[cs]e key|dashboard|check my licen[cs]e|my licen[cs]e/.test(msg)) {
+    return 'You can check your licence in the Licence Dashboard section on this page — enter your licence key and tap "Check Licence" to see your plan, status and expiry date.';
+  }
+
+  // Fallback — never invent prices, features, contact details or links
+  return 'I can help with pricing, plans, features, supported phones and buying a licence. For anything else, please use the Contact form at the bottom of this page and the team will get back to you.';
+}
+</script>
+
+<script>
+  // Mobile nav toggle
+  document.getElementById('menuBtn').addEventListener('click', function () {
+    document.getElementById('mainNav').classList.toggle('open');
+  });
+  document.querySelectorAll('#mainNav a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      document.getElementById('mainNav').classList.remove('open');
+    });
+  });
+
+  // Supported models data
+  var MODELS = [
+    { brand: 'Samsung', models: ['Galaxy A15','Galaxy A15 5G','Galaxy A16','Galaxy A16 5G','Galaxy A24','Galaxy A23','Galaxy A52','Galaxy A52s','Galaxy A71','Galaxy S20 FE','Galaxy S20','Galaxy S22','Galaxy S22 Ultra','Galaxy S23','Galaxy S23 Ultra','Galaxy Z Flip3','Galaxy Z Flip5','Galaxy Z Flip6','Galaxy Z Fold2','Galaxy Note10+','Galaxy Note20 Ultra','Galaxy Tab S9','Galaxy Tab S9+','Galaxy Tab S9 Ultra','Galaxy Tab A9','Galaxy M55 5G','Galaxy F06'] },
+    { brand: 'Honor', models: ['Honor 70','Honor 80','Honor 80 Pro','Honor Magic3','Honor X40','Honor X40 GT','Honor X5','Honor X6','Honor X6b','Honor X7a','Honor 90 Lite','Honor 200 Lite'] },
+    { brand: 'Huawei', models: ['Huawei Mate 50 Pro','Huawei Nova 10','Huawei P60 Pro'] },
+    { brand: 'Xiaomi', models: ['Poco C75','Poco C61','Redmi 14C','Redmi A3 Pro','Black Shark 4','Black Shark 5','Mi 11','Mi 11 Ultra','Poco F3','Poco X3 Pro','Redmi Note 8','Redmi Note 9 Pro','Redmi Note 10 Pro','Redmi Note 11','Redmi K40'] },
+    { brand: 'Realme', models: ['Realme 11','Realme C30','Realme C33','Realme C35','Realme C53','Realme C61','Realme C63','Realme Narzo N63'] },
+    { brand: 'TCL', models: ['TCL 4056L','TCL 5002','TCL 5053','TCL T770','TCL T790'] },
+    { brand: 'Oppo', models: [] },
+    { brand: 'Vivo', models: [] },
+    { brand: 'Infinix', models: [] },
+    { brand: 'Tecno', models: [] },
+    { brand: 'Motorola', models: [] },
+    { brand: 'OnePlus', models: [] },
+    { brand: 'Nokia', models: [] }
+  ];
+
+  var activeBrand = 'All';
+  var searchInput = document.getElementById('modelSearch');
+  var chipsWrap = document.getElementById('brandChips');
+  var groupsWrap = document.getElementById('modelGroups');
+  var countEl = document.getElementById('resultCount');
+  var noResultsEl = document.getElementById('noResults');
+
+  // Brand chips (All + each brand)
+  var brands = ['All'].concat(MODELS.map(function (g) { return g.brand; }));
+  brands.forEach(function (b) {
+    var chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'chip' + (b === 'All' ? ' active' : '');
+    chip.textContent = b;
+    chip.setAttribute('data-brand', b);
+    chip.addEventListener('click', function () {
+      activeBrand = b;
+      document.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('active'); });
+      chip.classList.add('active');
+      renderModels();
+    });
+    chipsWrap.appendChild(chip);
+  });
+
+  function renderModels() {
+    var q = searchInput.value.trim().toLowerCase();
+    groupsWrap.innerHTML = '';
+    var total = 0, shown = 0;
+    MODELS.forEach(function (g) {
+      if (activeBrand !== 'All' && g.brand !== activeBrand) return;
+      var list = g.models.filter(function (m) {
+        return !q || m.toLowerCase().indexOf(q) !== -1 || g.brand.toLowerCase().indexOf(q) !== -1;
+      });
+      total += g.models.length;
+      if (q || activeBrand !== 'All') {
+        if (list.length === 0) return;
+      }
+      shown += list.length;
+      var group = document.createElement('div');
+      group.className = 'brand-group';
+      var h = document.createElement('h3');
+      h.textContent = g.brand;
+      group.appendChild(h);
+      if (list.length > 0) {
+        var wrap = document.createElement('div');
+        wrap.className = 'model-list';
+        list.forEach(function (m) {
+          var s = document.createElement('span');
+          s.className = 'model';
+          s.textContent = m;
+          wrap.appendChild(s);
+        });
+        group.appendChild(wrap);
+      } else {
+        var note = document.createElement('p');
+        note.className = 'model-note';
+        note.textContent = 'Full range supported — contact us to check your model.';
+        group.appendChild(note);
+      }
+      groupsWrap.appendChild(group);
+    });
+    var filtering = q || activeBrand !== 'All';
+    countEl.textContent = filtering
+      ? ('Showing ' + shown + ' model' + (shown === 1 ? '' : 's') + (q ? ' matching "' + searchInput.value.trim() + '"' : '') + (activeBrand !== 'All' ? ' in ' + activeBrand : '') + '.')
+      : (total + ' models listed below — use search or a brand to narrow it down.');
+    noResultsEl.style.display = (filtering && shown === 0) ? 'block' : 'none';
+  }
+
+  searchInput.addEventListener('input', renderModels);
+  renderModels();
+
+  // Pricing: Request Licence prefills the contact form
+  document.querySelectorAll('[data-plan]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var plan = btn.getAttribute('data-plan');
+      var msg = document.getElementById('cMsg');
+      msg.value = 'Hi, I would like to request an OpiesEyes licence — ' + plan + '. Please send me payment details.';
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('cName').focus();
+    });
+  });
+
+  // Licence dashboard (validated against the real licence API)
+  var licensed = false;
+  var licensedPlan = '';
+  var LICENCE_STORAGE_KEY = 'opieseyes_licence_key';
+  function getStoredLicenceKey() {
+    try { return window.localStorage.getItem(LICENCE_STORAGE_KEY) || ''; } catch (e) { return ''; }
+  }
+  function saveLicenceKey(key) {
+    try { window.localStorage.setItem(LICENCE_STORAGE_KEY, key); } catch (e) {}
+  }
+  function clearStoredLicenceKey() {
+    try { window.localStorage.removeItem(LICENCE_STORAGE_KEY); } catch (e) {}
+  }
+  function showLicenceResult(data, key) {
+    var statusEl = document.getElementById('licStatus');
+    statusEl.textContent = data.valid ? 'Active' : (data.status === 'expired' ? 'Expired' : (data.status === 'revoked' ? 'Revoked' : 'Invalid'));
+    statusEl.style.color = data.valid ? 'var(--green)' : '#ff6b6b';
+    document.getElementById('licKeyOut').textContent = key || '—';
+    document.getElementById('licPlan').textContent = data.planLabel || data.plan || '—';
+    document.getElementById('licExpiry').textContent = data.expiry
+      ? new Date(data.expiry).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })
+      : '—';
+    document.getElementById('licMessage').textContent = data.message || '';
+    document.getElementById('licenceResult').classList.add('show');
+  }
+  function hideLicenceResult() {
+    document.getElementById('licenceResult').classList.remove('show');
+  }
+  // Validate a key against the server. Only a valid key is saved to localStorage.
+  // isRestore = true when re-validating a key saved from an earlier visit.
+  async function validateLicenceKey(key, isRestore) {
+    var data;
+    try {
+      var res = await fetch('https://tsm-tool-site-ianc598-1430.vercel.app/api/licence/validate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key: key }),
+      });
+      data = await res.json();
+    } catch (e) {
+      // Network error: show the message but leave any stored key untouched.
+      showLicenceResult({ valid: false, status: 'invalid', message: 'Could not reach the licence server. Check your connection and try again.' }, key);
+      return false;
+    }
+    if (data.valid) {
+      licensed = true;
+      licensedPlan = data.plan || '';
+      saveLicenceKey(key);
+      showLicenceResult(data, key);
+      return true;
+    }
+    licensed = false;
+    licensedPlan = '';
+    // Only clear the stored key when the key that just failed is the stored one,
+    // so typing a wrong key by hand never wipes a good saved key.
+    if (isRestore || key === getStoredLicenceKey()) { clearStoredLicenceKey(); }
+    if (isRestore) {
+      document.getElementById('licenceKey').value = '';
+      showLicenceResult(data, '');
+    } else {
+      showLicenceResult(data, key);
+    }
+    return false;
+  }
+  document.getElementById('checkLicence').addEventListener('click', async function () {
+    var btn = document.getElementById('checkLicence');
+    var key = document.getElementById('licenceKey').value.trim().toUpperCase();
+    btn.disabled = true;
+    btn.textContent = 'Checking…';
+    licensed = false;
+    licensedPlan = '';
+    await validateLicenceKey(key, false);
+    btn.disabled = false;
+    btn.textContent = 'Check Licence';
+  });
+  document.getElementById('licenceKey').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); document.getElementById('checkLicence').click(); }
+  });
+  document.getElementById('removeLicence').addEventListener('click', function () {
+    clearStoredLicenceKey();
+    licensed = false;
+    licensedPlan = '';
+    document.getElementById('licenceKey').value = '';
+    hideLicenceResult();
+    document.getElementById('downloadNote').classList.remove('show');
+    document.getElementById('downloadOptions').classList.remove('show');
+  });
+  // Restore a saved licence key on page load (re-validated against the server).
+  (function restoreLicenceKey() {
+    var stored = getStoredLicenceKey();
+    if (!stored) { return; }
+    document.getElementById('licenceKey').value = stored;
+    validateLicenceKey(stored, true);
+  })();
+
+  // Download requires a valid licence key (checked against the licence API)
+  document.getElementById('downloadBtn').addEventListener('click', function () {
+    var note = document.getElementById('downloadNote');
+    if (!licensed) {
+      document.getElementById('gateNote').classList.add('show');
+      document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    note.textContent = 'Licence active' + (licensedPlan ? ' (' + licensedPlan + ')' : '') + ' — choose how to get OpiesEyes below.';
+    note.classList.add('show');
+    var opts = document.getElementById('downloadOptions');
+    if (opts) { opts.classList.add('show'); opts.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+  });
+
+  // Plan highlight + scroll (used by feature cards and prompt chips)
+  function highlightPlan(plan) {
+    document.querySelectorAll('.plan').forEach(function (p) { p.classList.remove('highlight'); });
+    var el = document.getElementById('plan-' + plan);
+    if (el) {
+      el.classList.add('highlight');
+      setTimeout(function () { el.classList.remove('highlight'); }, 2600);
+    }
+  }
+  function goToPlan(plan) {
+    highlightPlan(plan);
+    document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Feature cards: tap to see the cheapest plan that includes the feature
+  document.querySelectorAll('.feature-card').forEach(function (card) {
+    function activate() { goToPlan(card.getAttribute('data-plan')); }
+    card.addEventListener('click', activate);
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
+    });
+  });
+
+  // Suggestion chips: show which plan covers the job, then go to pricing
+  document.querySelectorAll('.prompt-chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      document.querySelectorAll('.prompt-chip').forEach(function (c) { c.classList.remove('active'); });
+      chip.classList.add('active');
+      var ans = chip.getAttribute('data-answer');
+      var out = document.getElementById('promptAnswer');
+      out.textContent = ans;
+      out.classList.add('show');
+      var pa = document.getElementById('planAnswer');
+      pa.textContent = ans;
+      pa.classList.add('show');
+      goToPlan(chip.getAttribute('data-plan'));
+    });
+  });
+
+  // Contact form (no backend — show confirmation)
+  document.getElementById('contactForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('formOk').classList.add('show');
+    document.getElementById('formOk').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  // Chatbot UI (client-side FAQ bot — no backend, no API)
+  var chatFab = document.getElementById('chatFab');
+  var chatPanel = document.getElementById('chatPanel');
+  var chatClose = document.getElementById('chatClose');
+  var chatMessages = document.getElementById('chatMessages');
+  var chatChips = document.getElementById('chatChips');
+  var chatInput = document.getElementById('chatInput');
+  var chatSend = document.getElementById('chatSend');
+  var chatOpened = false;
+
+  var CHAT_SUGGESTIONS = [
+    'What does it cost?',
+    'How do I buy a licence?',
+    'Which plan do I need?',
+    'What can it do?',
+    'How do I download it?'
+  ];
+
+  function addChatMsg(text, who) {
+    var div = document.createElement('div');
+    div.className = 'msg ' + who;
+    div.textContent = text;
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function showChatChips() {
+    chatChips.innerHTML = '';
+    CHAT_SUGGESTIONS.forEach(function (s) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chat-chip';
+      b.textContent = s;
+      b.addEventListener('click', function () { sendChatMsg(s); });
+      chatChips.appendChild(b);
+    });
+  }
+
+  function sendChatMsg(text) {
+    var t = (text || '').trim();
+    if (!t) return;
+    addChatMsg(t, 'user');
+    chatInput.value = '';
+    chatChips.innerHTML = '';
+    setTimeout(function () {
+      addChatMsg(chatbotReply(t), 'bot');
+    }, 350);
+  }
+
+  function toggleChat(open) {
+    var willOpen = (typeof open === 'boolean') ? open : !chatPanel.classList.contains('open');
+    chatPanel.classList.toggle('open', willOpen);
+    if (willOpen && !chatOpened) {
+      chatOpened = true;
+      addChatMsg('Hi! I\'m the OpiesEyes Assistant. I can help with pricing, plans, features, supported phones and buying a licence. What would you like to know?', 'bot');
+      showChatChips();
+    }
+    if (willOpen) {
+      setTimeout(function () { chatInput.focus(); }, 100);
+    }
+  }
+
+  chatFab.addEventListener('click', function () { toggleChat(); });
+  chatClose.addEventListener('click', function () { toggleChat(false); });
+  chatSend.addEventListener('click', function () { sendChatMsg(chatInput.value); });
+  chatInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); sendChatMsg(chatInput.value); }
+  });
+
+  // Avatar guide — Opi, the interactive guide (client-side only, no backend, no API)
+  var guideWrap = document.getElementById('guideWrap');
+  var guideAvatar = document.getElementById('guideAvatar');
+  var guideHide = document.getElementById('guideHide');
+  var guideBubble = document.getElementById('guideBubble');
+  var guideBody = document.getElementById('guideBody');
+  var guideClose = document.getElementById('guideClose');
+  var guideLauncher = document.getElementById('guideLauncher');
+
+  var TOUR_JOBS = {
+    frp:      { label: 'Remove FRP',           plan: 'basic',    text: 'Remove FRP is in Basic, Pro and Ultimate — from $99 for 3 months.' },
+    reset:    { label: 'Factory reset',        plan: 'basic',    text: 'Factory reset is in Basic, Pro and Ultimate — from $99 for 3 months.' },
+    firmware: { label: 'Flash firmware',       plan: 'pro',      text: 'Flashing firmware is in Pro and Ultimate — from $199 for 6 months.' },
+    kg:       { label: 'Remove KG lock',       plan: 'ultimate', text: 'Removing KG lock is in Ultimate only — $349 for 12 months.' },
+    serial:   { label: 'Change serial number', plan: 'ultimate', text: 'Changing the serial number is in Ultimate only — $349 for 12 months.' }
+  };
+  var TOUR_PLANS = {
+    basic:    { name: 'Basic',    price: '$99 for 3 months' },
+    pro:      { name: 'Pro',      price: '$199 for 6 months' },
+    ultimate: { name: 'Ultimate', price: '$349 for 12 months' }
+  };
+
+  var tourStep = 0; // 0 = idle, 1-4 = tour steps
+  var tourJob = null;
+  var tourPlan = null;
+  var guideTX = 0, guideTY = 0;
+
+  function guideEscape(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function guideAskHtml() {
+    return '<form class="guide-ask"><input type="text" placeholder="Ask me anything&hellip;" aria-label="Ask the guide a question" autocomplete="off"><button type="submit">Ask</button></form>';
+  }
+  function guideShow(html) {
+    guideBody.innerHTML = html;
+    guideBubble.classList.remove('hidden');
+  }
+  function guideHideBubble() { guideBubble.classList.add('hidden'); }
+
+  // Glide the guide so it sits next to the given element.
+  function guideMoveTo(el) {
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    guideWrap.classList.add('bob');
+    setTimeout(function () {
+      var r = el.getBoundingClientRect();
+      var w = guideWrap.getBoundingClientRect();
+      var vw = window.innerWidth, vh = window.innerHeight;
+      var x = Math.max(10, Math.min(r.left + 6, vw - w.width - 10));
+      var y = Math.max(70, Math.min(r.top + 24, vh - w.height - 10));
+      guideTX += (x - w.left);
+      guideTY += (y - w.top);
+      guideWrap.style.transform = 'translate(' + guideTX + 'px,' + guideTY + 'px)';
+      setTimeout(function () { guideWrap.classList.remove('bob'); }, 750);
+    }, 600);
+  }
+  function guideHome() {
+    guideTX = 0; guideTY = 0;
+    guideWrap.style.transform = 'translate(0px, 0px)';
+  }
+
+  function guideIdle() {
+    tourStep = 0; tourJob = null; tourPlan = null;
+    guideShow('<p>Hi! I\'m Opi, your OpiesEyes guide. I can walk you through the site step by step.</p><button class="guide-btn" type="button" data-guide="tour">Take the tour</button><button class="guide-btn ghost" type="button" data-guide="ask">Ask me a question</button>' + guideAskHtml());
+    guideHome();
+  }
+  function guideTourStep1() {
+    tourStep = 1;
+    var opts = Object.keys(TOUR_JOBS).map(function (k) {
+      return '<button class="guide-opt" type="button" data-job="' + k + '">' + TOUR_JOBS[k].label + '</button>';
+    }).join('');
+    guideShow('<p>First, what do you need to do?</p><div class="guide-opts">' + opts + '</div><p>Tap one and I\'ll show you the right plan.</p>');
+    guideMoveTo(document.getElementById('home'));
+  }
+  function guideTourStep2() {
+    tourStep = 2;
+    var plan = TOUR_PLANS[tourPlan];
+    guideShow('<p>' + guideEscape(TOUR_JOBS[tourJob].text) + '</p><p>The <b>' + plan.name + '</b> plan is ' + plan.price + '. I\'ve highlighted it for you below.</p><button class="guide-btn" type="button" data-guide="next3">Next: get your licence key</button><button class="guide-btn ghost" type="button" data-guide="back1">Back</button>');
+    highlightPlan(tourPlan);
+    guideMoveTo(document.getElementById('pricing'));
+  }
+  function guideTourStep3() {
+    tourStep = 3;
+    guideShow('<p>To get your key, tap <b>Request Licence</b> on your plan and send the message. We\'ll send your licence key.</p><p>Then enter it here in the <b>Licence Dashboard</b> to activate it.</p><button class="guide-btn" type="button" data-guide="next4">Next: download</button><button class="guide-btn ghost" type="button" data-guide="back2">Back</button>');
+    guideMoveTo(document.getElementById('dashboard'));
+  }
+  function guideTourStep4() {
+    tourStep = 4;
+    guideShow('<p>Once your key is entered, tap <b>Download</b> at the top of the page and you\'re ready to repair. That\'s it!</p><button class="guide-btn" type="button" data-guide="chat">Ask the chatbot</button><button class="guide-btn ghost" type="button" data-guide="plans">See plans</button><button class="guide-btn ghost" type="button" data-guide="done">Done</button>' + guideAskHtml());
+    guideMoveTo(document.getElementById('home'));
+  }
+  function guideRenderCurrent() {
+    if (tourStep === 1) guideTourStep1();
+    else if (tourStep === 2) guideTourStep2();
+    else if (tourStep === 3) guideTourStep3();
+    else if (tourStep === 4) guideTourStep4();
+    else guideIdle();
+  }
+
+  // Bubble buttons (delegated — content is re-rendered each step)
+  guideBody.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.matches('[data-job]')) {
+      tourJob = t.getAttribute('data-job');
+      tourPlan = TOUR_JOBS[tourJob].plan;
+      guideTourStep2();
+      return;
+    }
+    if (!t.matches('[data-guide]')) return;
+    var action = t.getAttribute('data-guide');
+    if (action === 'tour') guideTourStep1();
+    else if (action === 'ask') { var inp = guideBody.querySelector('.guide-ask input'); if (inp) inp.focus(); }
+    else if (action === 'next3') guideTourStep3();
+    else if (action === 'next4') guideTourStep4();
+    else if (action === 'back1') guideTourStep1();
+    else if (action === 'back2') guideTourStep2();
+    else if (action === 'chat') { tourStep = 0; guideHideBubble(); toggleChat(true); }
+    else if (action === 'plans') { var p = tourPlan || 'ultimate'; tourStep = 0; guideHideBubble(); goToPlan(p); }
+    else if (action === 'done') { tourStep = 0; guideHideBubble(); guideHome(); }
+  });
+
+  // Ask the guide anything — reuses the chatbot's keyword answers
+  guideBody.addEventListener('submit', function (e) {
+    if (!e.target.matches('.guide-ask')) return;
+    e.preventDefault();
+    var input = e.target.querySelector('input');
+    var q = (input.value || '').trim();
+    if (!q) return;
+    var answer = chatbotReply(q);
+    guideShow('<p>' + guideEscape(answer) + '</p><button class="guide-btn" type="button" data-guide="tour">Take the tour</button>' + guideAskHtml());
+  });
+
+  // Avatar opens / closes the bubble; corner x hides the whole guide
+  guideAvatar.addEventListener('click', function () {
+    if (guideBubble.classList.contains('hidden')) {
+      guideRenderCurrent();
+    } else {
+      guideHideBubble();
+    }
+  });
+  guideClose.addEventListener('click', function () { guideHideBubble(); });
+  guideHide.addEventListener('click', function (e) {
+    e.stopPropagation();
+    guideWrap.classList.add('hidden');
+    guideLauncher.classList.add('show');
+  });
+  guideLauncher.addEventListener('click', function () {
+    guideLauncher.classList.remove('show');
+    guideWrap.classList.remove('hidden');
+    guideHome();
+    guideIdle();
+  });
+  window.addEventListener('resize', function () {
+    if (!guideWrap.classList.contains('hidden')) { guideHome(); }
+  });
+
+  // Say hello on load
+  guideIdle();
+</script>
+
+<!-- Install instructions popup (shown when the browser does not offer an install prompt) -->
+<div id="installHelpModal" style="display:none; position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,0.6); align-items:center; justify-content:center; padding:20px;" role="dialog" aria-modal="true" aria-labelledby="installHelpTitle">
+  <div style="background:#1a1a2e; color:#f5f5f5; border:1px solid #333; border-radius:14px; max-width:420px; width:100%; padding:24px; box-shadow:0 12px 40px rgba(0,0,0,0.5);">
+    <h3 id="installHelpTitle" style="margin:0 0 12px; font-size:20px;">Install OpiesEyes on your phone</h3>
+    <p style="margin:0 0 12px; line-height:1.6;">Your browser did not show an install button, so here is how to install it from Chrome on Android:</p>
+    <ol style="margin:0 0 16px; padding-left:22px; line-height:1.8;">
+      <li>Open this site in <b>Chrome</b> on your phone.</li>
+      <li>Tap the <b>three-dot menu</b> (top right).</li>
+      <li>Tap <b>“Install app”</b> (or “Add to Home screen” if that is what Chrome shows).</li>
+      <li>Tap <b>Install</b> to confirm.</li>
+    </ol>
+    <p style="margin:0 0 16px; line-height:1.6;">OpiesEyes will then appear on your home screen like a normal app.</p>
+    <button id="installHelpClose" type="button" class="btn btn-primary" style="width:100%;">Got it</button>
+  </div>
+</div>
+
+<script>
+  // Register the service worker for the installable app (PWA). Fails silently if unavailable.
+  window.addEventListener('load', function () {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
+    }
+  });
+
+  // "Install app" button: always visible (it does not depend on beforeinstallprompt).
+  // When tapped it uses the browser's install prompt if one is available; otherwise
+  // it shows a short how-to popup. The button is hidden only when the app is
+  // already running installed, or after a successful install.
+  (function () {
+    var installBtn = document.getElementById('installAppBtn');
+    var helpModal = document.getElementById('installHelpModal');
+    var helpClose = document.getElementById('installHelpClose');
+    var deferredPrompt = null;
+    function hideInstallBtn() { if (installBtn) installBtn.style.display = 'none'; }
+    function showHelp() { if (helpModal) helpModal.style.display = 'flex'; }
+    function hideHelp() { if (helpModal) helpModal.style.display = 'none'; }
+    // Already running as an installed app: never show the button.
+    if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) { hideInstallBtn(); return; }
+    if (window.navigator && window.navigator.standalone) { hideInstallBtn(); return; }
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+    window.addEventListener('appinstalled', function () {
+      deferredPrompt = null;
+      hideInstallBtn();
+      hideHelp();
+    });
+    if (helpClose) helpClose.addEventListener('click', hideHelp);
+    if (helpModal) helpModal.addEventListener('click', function (e) { if (e.target === helpModal) hideHelp(); });
+    // Shared install trigger — also used by the "Install on this phone" download option.
+    function triggerInstall() {
+      if (!deferredPrompt) { showHelp(); return; }
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function (choice) {
+        if (choice && choice.outcome === 'accepted') hideInstallBtn();
+        deferredPrompt = null;
+      }).catch(function () { deferredPrompt = null; });
+    }
+    window.opiesEyesInstallApp = triggerInstall;
+    if (installBtn) installBtn.addEventListener('click', triggerInstall);
+    var phoneBtn = document.getElementById('downloadInstallPhone');
+    if (phoneBtn) phoneBtn.addEventListener('click', triggerInstall);
+  })();
+</script>
+
+<script>
+  // Phone Tools (Android app only): talks to the native USB/ADB/EDL plugins.
+  (function () {
+    var plugins = (window.Capacitor && window.Capacitor.Plugins) || null;
+    var notApp = document.getElementById('ptNotApp');
+    var appBox = document.getElementById('ptApp');
+    var flashBox = document.getElementById('ptFlash');
+    if (!plugins || !plugins.PhoneTools) {
+      if (notApp) notApp.style.display = 'block';
+      return;
+    }
+    if (appBox) appBox.style.display = 'block';
+    if (flashBox) flashBox.style.display = 'block';
+
+    function setText(id, text) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
+    function on(id, fn) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('click', fn);
+    }
+    function readFileBase64(file) {
+      return new Promise(function (resolve, reject) {
+        if (!file) { reject(new Error('No file chosen.')); return; }
+        var r = new FileReader();
+        r.onload = function () {
+          var dataUrl = String(r.result || '');
+          var comma = dataUrl.indexOf(',');
+          resolve(comma >= 0 ? dataUrl.slice(comma + 1) : dataUrl);
+        };
+        r.onerror = function () { reject(new Error('Could not read that file.')); };
+        r.readAsDataURL(file);
+      });
+    }
+    function numVal(id) {
+      var el = document.getElementById(id);
+      var v = el ? parseInt(el.value, 10) : 0;
+      return isNaN(v) ? 0 : v;
+    }
+    function strVal(id) {
+      var el = document.getElementById(id);
+      return el ? el.value.trim() : '';
+    }
+
+    // --- ADB tools ---
+    on('ptConnect', function () {
+      setText('ptAdbStatus', 'Connecting… Make sure the target phone has USB debugging on, then tap Allow on its screen if it asks.');
+      plugins.PhoneTools.connect().then(function (r) {
+        setText('ptAdbStatus', 'Connected: ' + (r.productName || 'phone') + ' ' + (r.manufacturerName || '') + '\n' + (r.banner || ''));
+      }).catch(function (e) { setText('ptAdbStatus', 'Could not connect: ' + (e && e.message ? e.message : e)); });
+    });
+    on('ptDisconnect', function () {
+      plugins.PhoneTools.disconnect().then(function () { setText('ptAdbStatus', 'Disconnected.'); })
+        .catch(function (e) { setText('ptAdbStatus', 'Could not disconnect: ' + (e && e.message ? e.message : e)); });
+    });
+    on('ptListUsb', function () {
+      plugins.PhoneTools.listUsbDevices().then(function (r) {
+        var list = (r.devices || []).map(function (d) {
+          return (d.manufacturerName || '') + ' ' + (d.productName || '') + ' (VID ' + d.vendorId + ', PID ' + d.productId + ')' + (d.hasAdbInterface ? ' — ADB ready' : '') + (d.hasPermission ? ' — permission granted' : '');
+        });
+        setText('ptAdbStatus', list.length ? 'USB devices attached:\n' + list.join('\n') : 'No USB devices attached. Connect the target phone with a USB OTG adapter.');
+      }).catch(function (e) { setText('ptAdbStatus', 'Could not list USB devices: ' + (e && e.message ? e.message : e)); });
+    });
+    on('ptInfo', function () {
+      setText('ptAdbStatus', 'Reading device info…');
+      plugins.PhoneTools.getDeviceInfo().then(function (r) {
+        setText('ptAdbStatus', 'Model: ' + r.model + '\nMaker: ' + r.manufacturer + '\nAndroid: ' + r.androidVersion + ' (SDK ' + r.sdkVersion + ')\nSerial: ' + r.serial + '\nDevice: ' + r.device + '\nHardware: ' + r.hardware);
+      }).catch(function (e) { setText('ptAdbStatus', 'Could not read device info: ' + (e && e.message ? e.message : e)); });
+    });
+    on('ptFrp', function () {
+      setText('ptAdbStatus', 'Checking setup state…');
+      plugins.PhoneTools.getFrpStatus().then(function (r) {
+        setText('ptAdbStatus', r.message + '\n\nSetup complete: ' + r.userSetupComplete + '\nProvisioned: ' + r.deviceProvisioned + '\nSetup wizard mode: ' + (r.setupWizardMode || '—'));
+      }).catch(function (e) { setText('ptAdbStatus', 'Could not check setup state: ' + (e && e.message ? e.message : e)); });
+    });
+    on('ptReboot', function () {
+      setText('ptAdbStatus', 'Sending reboot…');
+      plugins.PhoneTools.reboot().then(function (r) { setText('ptAdbStatus', r.message); })
+        .catch(function (e) { setText('ptAdbStatus', 'Could not reboot: ' + (e && e.message ? e.message : e)); });
+    });
+    on('ptRebootRecovery', function () {
+      setText('ptAdbStatus', 'Rebooting into recovery…');
+      plugins.PhoneTools.rebootRecovery().then(function (r) { setText('ptAdbStatus', r.message); })
+        .catch(function (e) { setText('ptAdbStatus', 'Could not reboot to recovery: ' + (e && e.message ? e.message : e)); });
+    });
+    on('ptRebootBootloader', function () {
+      setText('ptAdbStatus', 'Rebooting into bootloader…');
+      plugins.PhoneTools.rebootBootloader().then(function (r) { setText('ptAdbStatus', r.message); })
+        .catch(function (e) { setText('ptAdbStatus', 'Could not reboot to bootloader: ' + (e && e.message ? e.message : e)); });
+    });
+
+    // --- Qualcomm EDL ---
+    var edl = plugins.QcomEdl;
+    on('ptEdlDetect', function () {
+      setText('ptEdlStatus', 'Looking for a phone in EDL mode…');
+      edl.detectEdl().then(function (r) {
+        setText('ptEdlStatus', r.found ? 'Qualcomm EDL phone found (VID ' + r.vendorId + ', PID ' + r.productId + '). Tap “Connect to EDL phone”.' : 'No phone in EDL mode found. Put the target phone into EDL (9008) mode first, then connect it with a USB OTG adapter.');
+      }).catch(function (e) { setText('ptEdlStatus', 'Detection failed: ' + (e && e.message ? e.message : e)); });
+    });
+    on('ptEdlConnect', function () {
+      setText('ptEdlStatus', 'Connecting to the EDL phone…');
+      edl.connect().then(function (r) { setText('ptEdlStatus', r.message); })
+        .catch(function (e) { setText('ptEdlStatus', 'Could not connect: ' + (e && e.message ? e.message : e)); });
+    });
+    on('ptEdlLoad', function () {
+      var fileInput = document.getElementById('ptProgrammerFile');
+      var file = fileInput && fileInput.files && fileInput.files[0];
+      setText('ptEdlResult', 'Reading programmer file…');
+      readFileBase64(file).then(function (b64) {
+        setText('ptEdlResult', 'Uploading programmer to the phone…');
+        return edl.loadProgrammer({ programmerBase64: b64 });
+      }).then(function (r) { setText('ptEdlResult', r.message); })
+        .catch(function (e) { setText('ptEdlResult', 'Could not load the programmer: ' + (e && e.message ? e.message : e)); });
+    });
+    on('ptEdlConfigure', function () {
+      setText('ptEdlResult', 'Configuring storage…');
+      edl.configure().then(function () { setText('ptEdlResult', 'Storage configured. You can now read storage info or flash partitions.'); })
+        .catch(function (e) { setText('ptEdlResult', 'Configure failed: ' + (e && e.message ? e.message : e)); });
+    });
+    on('ptEdlStorage', function () {
+      setText('ptEdlResult', 'Reading storage info…');
+      edl.getStorageInfo().then(function (r) { setText('ptEdlResult', r.response || 'Done.'); })
+        .catch(function (e) { setText('ptEdlResult', 'Storage info failed: ' + (e && e.message ? e.message : e)); });
+    });
+    on('ptEdlProgram', function () {
+      var fileInput = document.getElementById('ptImageFile');
+      var file = fileInput && fileInput.files && fileInput.files[0];
+      var label = strVal('ptPartLabel');
+      var start = numVal('ptPartStart');
+      var count = numVal('ptPartCount');
+      setText('ptEdlResult', 'Reading image file…');
+      readFileBase64(file).then(function (b64) {
+        setText('ptEdlResult', 'Writing partition “' + label + '”… Do not unplug the cable.');
+        return edl.program({ label: label, startSector: start, numSectors: count, dataBase64: b64 });
+      }).then(function () { setText('ptEdlResult', 'Partition “' + label + '” written.'); })
+        .catch(function (e) { setText('ptEdlResult', 'Write failed: ' + (e && e.message ? e.message : e)); });
+    });
+    on('ptEdlRead', function () {
+      var label = strVal('ptPartLabel');
+      var start = numVal('ptPartStart');
+      var count = numVal('ptPartCount');
+      setText('ptEdlResult', 'Dumping partition “' + label + '”…');
+      edl.readPartition({ label: label, startSector: start, numSectors: count }).then(function (r) {
+        setText('ptEdlResult', 'Partition “' + label + '” dumped (' + r.bytes + ' bytes). The data is held in the app — use it from the app, it is not saved as a file yet.');
+      }).catch(function (e) { setText('ptEdlResult', 'Dump failed: ' + (e && e.message ? e.message : e)); });
+    });
+    on('ptEdlErase', function () {
+      var label = strVal('ptPartLabel');
+      var start = numVal('ptPartStart');
+      var count = numVal('ptPartCount');
+      setText('ptEdlResult', 'Erasing partition “' + label + '”…');
+      edl.erase({ label: label, startSector: start, numSectors: count }).then(function () { setText('ptEdlResult', 'Partition “' + label + '” erased.'); })
+        .catch(function (e) { setText('ptEdlResult', 'Erase failed: ' + (e && e.message ? e.message : e)); });
+    });
+    on('ptEdlReset', function () {
+      setText('ptEdlResult', 'Rebooting phone…');
+      edl.reset().then(function (r) { setText('ptEdlResult', r.message); })
+        .catch(function (e) { setText('ptEdlResult', 'Reboot failed: ' + (e && e.message ? e.message : e)); });
+    });
+
+    // --- MediaTek / SPD detection ---
+    on('ptMtkDetect', function () {
+      setText('ptMtkStatus', 'Looking for a MediaTek phone…');
+      plugins.MtkFlash.detectMtk().then(function (r) {
+        var list = (r.devices || []).map(function (d) { return d.mode + ' (VID ' + d.vendorId + ', PID ' + d.productId + ')'; });
+        setText('ptMtkStatus', (list.length ? 'Found: ' + list.join(', ') + '\n' : '') + r.message);
+      }).catch(function (e) { setText('ptMtkStatus', 'Detection failed: ' + (e && e.message ? e.message : e)); });
+    });
+    on('ptSpdDetect', function () {
+      setText('ptSpdStatus', 'Looking for an SPD phone…');
+      plugins.SpdFlash.detectSpd().then(function (r) {
+        var list = (r.devices || []).map(function (d) { return (d.productName || 'SPD device') + ' (VID ' + d.vendorId + ', PID ' + d.productId + ')'; });
+        setText('ptSpdStatus', (list.length ? 'Found: ' + list.join(', ') + '\n' : '') + r.message);
+      }).catch(function (e) { setText('ptSpdStatus', 'Detection failed: ' + (e && e.message ? e.message : e)); });
+    });
+  })();
+</script>
+
+</body>
+</html>
