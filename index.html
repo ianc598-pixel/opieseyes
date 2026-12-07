@@ -317,6 +317,83 @@
     .chat-fab { right: 16px; bottom: 16px; }
   }
 
+  /* Avatar guide — Opi */
+  .guide-wrap {
+    position: fixed; left: 16px; bottom: 16px; z-index: 290;
+    display: flex; align-items: flex-end; gap: 10px;
+    max-width: min(440px, calc(100vw - 24px));
+    transition: transform 0.7s ease;
+  }
+  .guide-wrap.hidden { display: none; }
+  .guide-avatar-box { position: relative; flex: 0 0 auto; }
+  .guide-avatar {
+    width: 76px; height: 76px; border: none; background: none;
+    cursor: pointer; padding: 0; display: block;
+  }
+  .guide-avatar svg { width: 76px; height: 76px; display: block; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5)); animation: guideFloat 3s ease-in-out infinite; }
+  @keyframes guideFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  .guide-wrap.bob .guide-avatar { animation: guideBob 0.3s ease-in-out infinite alternate; }
+  @keyframes guideBob { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+  .avatar-eyes { transform-box: fill-box; transform-origin: center; animation: guideBlink 4.5s infinite; }
+  @keyframes guideBlink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+  .guide-hide {
+    position: absolute; top: -4px; right: -4px; width: 22px; height: 22px;
+    border-radius: 50%; border: 1px solid var(--border); background: var(--card);
+    color: var(--muted); font-size: 0.9rem; line-height: 1; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; padding: 0; font-family: inherit;
+  }
+  .guide-hide:hover { color: var(--text); }
+  .guide-bubble {
+    flex: 1; min-width: 0; background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 16px; padding: 14px 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    position: relative; font-size: 0.95rem; line-height: 1.5;
+  }
+  .guide-bubble.hidden { display: none; }
+  .guide-bubble p { margin-bottom: 10px; white-space: pre-line; }
+  .guide-bubble p:last-child { margin-bottom: 0; }
+  .guide-close {
+    position: absolute; top: 4px; right: 8px; background: none; border: none;
+    color: var(--muted); font-size: 1.5rem; line-height: 1; cursor: pointer; padding: 2px 6px;
+  }
+  .guide-close:hover { color: var(--text); }
+  .guide-name { display: block; font-weight: 700; color: var(--accent2); font-size: 0.85rem; margin-bottom: 4px; padding-right: 26px; }
+  .guide-opts { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
+  .guide-opt {
+    padding: 7px 12px; border-radius: 999px; font-size: 0.88rem; cursor: pointer;
+    background: var(--card); border: 1px solid var(--border); color: var(--text); font-family: inherit;
+  }
+  .guide-opt:hover { border-color: var(--accent); }
+  .guide-btn {
+    display: inline-block; background: var(--accent); color: #fff; border: none; border-radius: 10px;
+    padding: 9px 16px; font-weight: 700; font-size: 0.92rem; cursor: pointer; font-family: inherit; margin: 2px 6px 2px 0;
+  }
+  .guide-btn:hover { opacity: 0.92; }
+  .guide-btn.ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .guide-ask { display: flex; gap: 8px; margin-top: 10px; }
+  .guide-ask input {
+    flex: 1; min-width: 0; padding: 9px 11px; border-radius: 10px; font-size: 0.92rem;
+    background: var(--card); border: 1px solid var(--border); color: var(--text); font-family: inherit;
+  }
+  .guide-ask input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+  .guide-ask button {
+    background: var(--accent); color: #fff; border: none; border-radius: 10px;
+    padding: 0 14px; font-weight: 700; font-size: 0.9rem; cursor: pointer; font-family: inherit;
+  }
+  .guide-launcher {
+    position: fixed; left: 16px; bottom: 16px; z-index: 290; display: none;
+    align-items: center; gap: 8px; background: var(--accent); color: #fff; border: none;
+    border-radius: 999px; padding: 11px 18px; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.45); font-family: inherit;
+  }
+  .guide-launcher.show { display: inline-flex; }
+  .guide-launcher svg { width: 18px; height: 18px; }
+  @media (max-width: 600px) {
+    .guide-wrap { flex-direction: column-reverse; align-items: flex-start; gap: 6px; left: 12px; bottom: 12px; }
+    .guide-avatar, .guide-avatar svg { width: 64px; height: 64px; }
+    .guide-bubble { max-width: calc(100vw - 24px); }
+    .guide-launcher { left: 12px; bottom: 12px; }
+  }
+
   footer {
     border-top: 1px solid var(--border); margin-top: 60px; padding: 26px 16px;
     text-align: center; color: var(--muted); font-size: 0.9rem;
@@ -585,6 +662,41 @@
     <button class="chat-send" id="chatSend" type="button">Send</button>
   </div>
 </div>
+
+<!-- Avatar guide — Opi -->
+<div class="guide-wrap" id="guideWrap">
+  <div class="guide-avatar-box">
+    <button class="guide-avatar" id="guideAvatar" type="button" aria-label="Open the OpiesEyes guide">
+      <svg viewBox="0 0 96 96" aria-hidden="true">
+        <line x1="48" y1="12" x2="48" y2="24" stroke="#a78bff" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="48" cy="9" r="4.5" fill="#f5b942"/>
+        <rect x="10" y="40" width="7" height="14" rx="3.5" fill="#a78bff"/>
+        <rect x="79" y="40" width="7" height="14" rx="3.5" fill="#a78bff"/>
+        <rect x="17" y="24" width="62" height="46" rx="15" fill="#8A5FFF"/>
+        <rect x="25" y="32" width="46" height="30" rx="9" fill="#12121f"/>
+        <g class="avatar-eyes">
+          <circle cx="39" cy="46" r="5" fill="#fff"/>
+          <circle cx="57" cy="46" r="5" fill="#fff"/>
+          <circle cx="40.5" cy="47.5" r="2" fill="#12121f"/>
+          <circle cx="58.5" cy="47.5" r="2" fill="#12121f"/>
+        </g>
+        <path d="M41 54 q7 5 14 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <rect x="30" y="72" width="36" height="18" rx="8" fill="#22223a" stroke="#8A5FFF" stroke-width="2"/>
+        <path d="M50 74.5 L44.5 81 h4.5 L47.5 87.5 L53.5 80 h-4.5 z" fill="#f5b942"/>
+      </svg>
+    </button>
+    <button class="guide-hide" id="guideHide" type="button" aria-label="Hide guide" title="Hide guide">&times;</button>
+  </div>
+  <div class="guide-bubble" id="guideBubble" role="dialog" aria-label="OpiesEyes guide">
+    <button class="guide-close" id="guideClose" type="button" aria-label="Close guide">&times;</button>
+    <span class="guide-name">Opi &mdash; your OpiesEyes guide</span>
+    <div id="guideBody"></div>
+  </div>
+</div>
+<button class="guide-launcher" id="guideLauncher" type="button">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
+  Guide me
+</button>
 
 <script id="chatbot-logic">
 // OpiesEyes Assistant — rule-based FAQ bot. Client-side only: no backend, no API, no cost.
@@ -919,6 +1031,165 @@ function chatbotReply(input) {
   chatInput.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); sendChatMsg(chatInput.value); }
   });
+
+  // Avatar guide — Opi, the interactive guide (client-side only, no backend, no API)
+  var guideWrap = document.getElementById('guideWrap');
+  var guideAvatar = document.getElementById('guideAvatar');
+  var guideHide = document.getElementById('guideHide');
+  var guideBubble = document.getElementById('guideBubble');
+  var guideBody = document.getElementById('guideBody');
+  var guideClose = document.getElementById('guideClose');
+  var guideLauncher = document.getElementById('guideLauncher');
+
+  var TOUR_JOBS = {
+    frp:      { label: 'Remove FRP',           plan: 'basic',    text: 'Remove FRP is in Basic, Pro and Ultimate — from $99 for 3 months.' },
+    reset:    { label: 'Factory reset',        plan: 'basic',    text: 'Factory reset is in Basic, Pro and Ultimate — from $99 for 3 months.' },
+    firmware: { label: 'Flash firmware',       plan: 'pro',      text: 'Flashing firmware is in Pro and Ultimate — from $199 for 6 months.' },
+    kg:       { label: 'Remove KG lock',       plan: 'ultimate', text: 'Removing KG lock is in Ultimate only — $349 for 12 months.' },
+    serial:   { label: 'Change serial number', plan: 'ultimate', text: 'Changing the serial number is in Ultimate only — $349 for 12 months.' }
+  };
+  var TOUR_PLANS = {
+    basic:    { name: 'Basic',    price: '$99 for 3 months' },
+    pro:      { name: 'Pro',      price: '$199 for 6 months' },
+    ultimate: { name: 'Ultimate', price: '$349 for 12 months' }
+  };
+
+  var tourStep = 0; // 0 = idle, 1-4 = tour steps
+  var tourJob = null;
+  var tourPlan = null;
+  var guideTX = 0, guideTY = 0;
+
+  function guideEscape(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function guideAskHtml() {
+    return '<form class="guide-ask"><input type="text" placeholder="Ask me anything&hellip;" aria-label="Ask the guide a question" autocomplete="off"><button type="submit">Ask</button></form>';
+  }
+  function guideShow(html) {
+    guideBody.innerHTML = html;
+    guideBubble.classList.remove('hidden');
+  }
+  function guideHideBubble() { guideBubble.classList.add('hidden'); }
+
+  // Glide the guide so it sits next to the given element.
+  function guideMoveTo(el) {
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    guideWrap.classList.add('bob');
+    setTimeout(function () {
+      var r = el.getBoundingClientRect();
+      var w = guideWrap.getBoundingClientRect();
+      var vw = window.innerWidth, vh = window.innerHeight;
+      var x = Math.max(10, Math.min(r.left + 6, vw - w.width - 10));
+      var y = Math.max(70, Math.min(r.top + 24, vh - w.height - 10));
+      guideTX += (x - w.left);
+      guideTY += (y - w.top);
+      guideWrap.style.transform = 'translate(' + guideTX + 'px,' + guideTY + 'px)';
+      setTimeout(function () { guideWrap.classList.remove('bob'); }, 750);
+    }, 600);
+  }
+  function guideHome() {
+    guideTX = 0; guideTY = 0;
+    guideWrap.style.transform = 'translate(0px, 0px)';
+  }
+
+  function guideIdle() {
+    tourStep = 0; tourJob = null; tourPlan = null;
+    guideShow('<p>Hi! I\'m Opi, your OpiesEyes guide. I can walk you through the site step by step.</p><button class="guide-btn" type="button" data-guide="tour">Take the tour</button><button class="guide-btn ghost" type="button" data-guide="ask">Ask me a question</button>' + guideAskHtml());
+    guideHome();
+  }
+  function guideTourStep1() {
+    tourStep = 1;
+    var opts = Object.keys(TOUR_JOBS).map(function (k) {
+      return '<button class="guide-opt" type="button" data-job="' + k + '">' + TOUR_JOBS[k].label + '</button>';
+    }).join('');
+    guideShow('<p>First, what do you need to do?</p><div class="guide-opts">' + opts + '</div><p>Tap one and I\'ll show you the right plan.</p>');
+    guideMoveTo(document.getElementById('home'));
+  }
+  function guideTourStep2() {
+    tourStep = 2;
+    var plan = TOUR_PLANS[tourPlan];
+    guideShow('<p>' + guideEscape(TOUR_JOBS[tourJob].text) + '</p><p>The <b>' + plan.name + '</b> plan is ' + plan.price + '. I\'ve highlighted it for you below.</p><button class="guide-btn" type="button" data-guide="next3">Next: get your licence key</button><button class="guide-btn ghost" type="button" data-guide="back1">Back</button>');
+    highlightPlan(tourPlan);
+    guideMoveTo(document.getElementById('pricing'));
+  }
+  function guideTourStep3() {
+    tourStep = 3;
+    guideShow('<p>To get your key, tap <b>Request Licence</b> on your plan and send the message. We\'ll send your licence key.</p><p>Then enter it here in the <b>Licence Dashboard</b> to activate it.</p><button class="guide-btn" type="button" data-guide="next4">Next: download</button><button class="guide-btn ghost" type="button" data-guide="back2">Back</button>');
+    guideMoveTo(document.getElementById('dashboard'));
+  }
+  function guideTourStep4() {
+    tourStep = 4;
+    guideShow('<p>Once your key is entered, tap <b>Download</b> at the top of the page and you\'re ready to repair. That\'s it!</p><button class="guide-btn" type="button" data-guide="chat">Ask the chatbot</button><button class="guide-btn ghost" type="button" data-guide="plans">See plans</button><button class="guide-btn ghost" type="button" data-guide="done">Done</button>' + guideAskHtml());
+    guideMoveTo(document.getElementById('home'));
+  }
+  function guideRenderCurrent() {
+    if (tourStep === 1) guideTourStep1();
+    else if (tourStep === 2) guideTourStep2();
+    else if (tourStep === 3) guideTourStep3();
+    else if (tourStep === 4) guideTourStep4();
+    else guideIdle();
+  }
+
+  // Bubble buttons (delegated — content is re-rendered each step)
+  guideBody.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.matches('[data-job]')) {
+      tourJob = t.getAttribute('data-job');
+      tourPlan = TOUR_JOBS[tourJob].plan;
+      guideTourStep2();
+      return;
+    }
+    if (!t.matches('[data-guide]')) return;
+    var action = t.getAttribute('data-guide');
+    if (action === 'tour') guideTourStep1();
+    else if (action === 'ask') { var inp = guideBody.querySelector('.guide-ask input'); if (inp) inp.focus(); }
+    else if (action === 'next3') guideTourStep3();
+    else if (action === 'next4') guideTourStep4();
+    else if (action === 'back1') guideTourStep1();
+    else if (action === 'back2') guideTourStep2();
+    else if (action === 'chat') { tourStep = 0; guideHideBubble(); toggleChat(true); }
+    else if (action === 'plans') { var p = tourPlan || 'ultimate'; tourStep = 0; guideHideBubble(); goToPlan(p); }
+    else if (action === 'done') { tourStep = 0; guideHideBubble(); guideHome(); }
+  });
+
+  // Ask the guide anything — reuses the chatbot's keyword answers
+  guideBody.addEventListener('submit', function (e) {
+    if (!e.target.matches('.guide-ask')) return;
+    e.preventDefault();
+    var input = e.target.querySelector('input');
+    var q = (input.value || '').trim();
+    if (!q) return;
+    var answer = chatbotReply(q);
+    guideShow('<p>' + guideEscape(answer) + '</p><button class="guide-btn" type="button" data-guide="tour">Take the tour</button>' + guideAskHtml());
+  });
+
+  // Avatar opens / closes the bubble; corner x hides the whole guide
+  guideAvatar.addEventListener('click', function () {
+    if (guideBubble.classList.contains('hidden')) {
+      guideRenderCurrent();
+    } else {
+      guideHideBubble();
+    }
+  });
+  guideClose.addEventListener('click', function () { guideHideBubble(); });
+  guideHide.addEventListener('click', function (e) {
+    e.stopPropagation();
+    guideWrap.classList.add('hidden');
+    guideLauncher.classList.add('show');
+  });
+  guideLauncher.addEventListener('click', function () {
+    guideLauncher.classList.remove('show');
+    guideWrap.classList.remove('hidden');
+    guideHome();
+    guideIdle();
+  });
+  window.addEventListener('resize', function () {
+    if (!guideWrap.classList.contains('hidden')) { guideHome(); }
+  });
+
+  // Say hello on load
+  guideIdle();
 </script>
 
 </body>
