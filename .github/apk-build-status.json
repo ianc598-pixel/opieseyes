@@ -1,8 +1,10 @@
 {
-  "status": "failed",
-  "run_number": 2,
-  "run_id": "47945869125",
-  "run_url": "https://github.com/ianc598-pixel/tsm-tool-site/actions/runs/47945869125",
-  "failure_log": ".github/apk-build-failure.log",
-  "commit": "5e04905eff6af665f5fa44c492d8a41676bfb4c4"
+  "status": "success",
+  "run_number": 3,
+  "run_id": "47946480152",
+  "run_url": "https://github.com/ianc598-pixel/tsm-tool-site/actions/runs/47946480152",
+  "tag": "apk-build-3",
+  "apk_asset_url": "https://github.com/ianc598-pixel/tsm-tool-site/releases/download/apk-build-3/app-debug.apk",
+  "apk_size_bytes": 4849967,
+  "commit": "286fd47bf117386e0b76e6f650184454ec5538f3"
 }
