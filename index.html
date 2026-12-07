@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OpiesEyes — Professional Phone Repair, Flashing &amp; Unlocking</title>
 <meta name="description" content="OpiesEyes — professional phone repair, flashing and unlocking tool for mobile technicians. Remove FRP, factory reset, read and write firmware, and more.">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#8A5FFF">
 <style>
   :root {
     --bg: #0d0d17;
@@ -1190,6 +1192,15 @@ function chatbotReply(input) {
 
   // Say hello on load
   guideIdle();
+</script>
+
+<script>
+  // Register the service worker for the installable app (PWA). Fails silently if unavailable.
+  window.addEventListener('load', function () {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
+    }
+  });
 </script>
 
 </body>
