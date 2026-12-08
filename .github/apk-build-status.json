@@ -1,10 +1,8 @@
 {
-  "status": "success",
-  "run_number": 5,
-  "run_id": "47948981611",
-  "run_url": "https://github.com/ianc598-pixel/opieseyes/actions/runs/47948981611",
-  "tag": "apk-build-5",
-  "apk_asset_url": "https://github.com/ianc598-pixel/opieseyes/releases/download/apk-build-5/app-debug.apk",
-  "apk_size_bytes": 4849963,
-  "commit": "52f8abc76651c0ca22d21591099cee71d7f22f92"
+  "status": "failed",
+  "run_number": 6,
+  "run_id": "47951292904",
+  "run_url": "https://github.com/ianc598-pixel/opieseyes/actions/runs/47951292904",
+  "failure_log": ".github/apk-build-failure.log",
+  "commit": "0245ee833fe53b70255b2ce6619e1b16248ec2f5"
 }
