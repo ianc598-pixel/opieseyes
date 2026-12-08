@@ -197,4 +197,4 @@ Caused by: groovy.lang.MissingPropertyException: Could not get unknown property 
 	... 158 more
 
 
-BUILD FAILED in 10s
+BUILD FAILED in 6s
