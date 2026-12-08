@@ -1,4 +1,4 @@
-# Build the OpiesEyes Android APK (debug) on GitHub's runners.
+# Build the OpiesEyes Android APK (release, signed) on GitHub's runners.
 #
 # The local build environment cannot run Gradle (its daemon needs localhost
 # TCP, which the sandbox blocks), so the APK is built here in the cloud.
@@ -8,11 +8,20 @@
 #   2. Installs Node, JDK 21 and the Android SDK, and Gradle 8.14.3.
 #   3. Installs the Capacitor dependencies and syncs the web assets.
 #   4. Regenerates the Android launcher icons and splash screens.
-#   5. Runs the Gradle debug build.
+#   5. Decodes the release keystore from repository secrets and runs the
+#      Gradle release build, signed with the OpiesEyes release key.
+#      A release-signed APK avoids the Google Play Protect "unknown
+#      developer" warning that a debug-signed APK triggers on install.
 #   6. On success, uploads the APK as a workflow artifact, creates a
 #      GitHub Release holding the APK, and records a status file in the repo.
 #      On failure, records a status file plus the tail of the Gradle log so
 #      the failure can be diagnosed without Actions API access.
+#
+# Release signing secrets (repo Settings > Secrets and variables > Actions):
+#   ANDROID_KEYSTORE_BASE64 — base64 of the OpiesEyes release keystore file
+#   ANDROID_KEYSTORE_PASSWORD — keystore password
+#   ANDROID_KEY_ALIAS — key alias (opieseyes)
+#   ANDROID_KEY_PASSWORD — key password
 #
 # JDK 21 (not 17): Capacitor 8's capacitor.build.gradle sets
 # sourceCompatibility JavaVersion.VERSION_21, so the build needs JDK 21.
@@ -117,16 +126,28 @@ jobs:
           grep -q "https://opieseyes-ianc598-1430.vercel.app/api/licence/validate" android-app/android/app/src/main/assets/public/index.html
           echo "Licence API URL is absolute in the bundled app."
 
-      - name: Build debug APK
+      - name: Decode release keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > android-app/android/release.keystore
+          ls -l android-app/android/release.keystore
+
+      - name: Build release APK
         working-directory: android-app/android
-        run: gradle assembleDebug --no-daemon --stacktrace 2>&1 | tee "$GITHUB_WORKSPACE/gradle-build.log"
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/android-app/android/release.keystore
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: gradle assembleRelease --no-daemon --stacktrace 2>&1 | tee "$GITHUB_WORKSPACE/gradle-build.log"
 
       - name: Upload APK as workflow artifact
         if: success()
         uses: actions/upload-artifact@v4
         with:
           name: opieseyes-apk
-          path: android-app/android/app/build/outputs/apk/debug/app-debug.apk
+          path: android-app/android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Create GitHub Release with the APK
@@ -134,21 +155,21 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          APK=android-app/android/app/build/outputs/apk/debug/app-debug.apk
+          APK=android-app/android/app/build/outputs/apk/release/app-release.apk
           SIZE=$(stat -c%s "$APK")
           TAG="apk-build-${{ github.run_number }}"
           gh release create "$TAG" "$APK" \
             --title "OpiesEyes APK (build ${{ github.run_number }})" \
-            --notes "Debug APK for OpiesEyes (package com.opieseyes.app), built by GitHub Actions from commit ${{ github.sha }}. Size: $SIZE bytes. Sideload by downloading the APK on an Android phone and tapping it."
+            --notes "Release APK for OpiesEyes (package com.opieseyes.app), signed with the OpiesEyes release key, built by GitHub Actions from commit ${{ github.sha }}. Size: $SIZE bytes. Sideload by downloading the APK on an Android phone and tapping it."
 
       - name: Record build status (success)
         if: success()
         run: |
-          APK=android-app/android/app/build/outputs/apk/debug/app-debug.apk
+          APK=android-app/android/app/build/outputs/apk/release/app-release.apk
           SIZE=$(stat -c%s "$APK")
           TAG="apk-build-${{ github.run_number }}"
           RUN_URL="https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          ASSET_URL="https://github.com/${{ github.repository }}/releases/download/${TAG}/app-debug.apk"
+          ASSET_URL="https://github.com/${{ github.repository }}/releases/download/${TAG}/app-release.apk"
           mkdir -p .github
           cat > .github/apk-build-status.json <<EOF
           {
