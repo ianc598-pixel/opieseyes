@@ -5,6 +5,16 @@
 const lib = require('../../lib/licence');
 
 module.exports = async (req, res) => {
+  // The Android app calls this endpoint cross-origin (its origin is
+  // https://localhost), so allow CORS. This endpoint is public and
+  // returns no customer data, so a wildcard origin is safe here.
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  if (req.method === 'OPTIONS') {
+    res.statusCode = 204;
+    return res.end();
+  }
   if (req.method !== 'POST') {
     return lib.sendJson(res, 405, { error: 'Method not allowed. Use POST.' });
   }
