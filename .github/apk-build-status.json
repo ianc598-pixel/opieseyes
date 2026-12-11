@@ -1,8 +1,10 @@
 {
-  "status": "failed",
-  "run_number": 9,
-  "run_id": "48812444248",
-  "run_url": "https://github.com/ianc598-pixel/opieseyes/actions/runs/48812444248",
-  "failure_log": ".github/apk-build-failure.log",
-  "commit": "67f4e91ca74dcb9be8226a99ebc0ffcdd51933e8"
+  "status": "success",
+  "run_number": 10,
+  "run_id": "48813458608",
+  "run_url": "https://github.com/ianc598-pixel/opieseyes/actions/runs/48813458608",
+  "tag": "apk-build-10",
+  "apk_asset_url": "https://github.com/ianc598-pixel/opieseyes/releases/download/apk-build-10/app-release.apk",
+  "apk_size_bytes": 3877827,
+  "commit": "b71bb5c0ad4cf869809232ce18b781fa95ceea8f"
 }
