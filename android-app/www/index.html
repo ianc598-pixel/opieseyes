@@ -1435,6 +1435,14 @@ function chatbotReply(input) {
     // Already running as an installed app: never show the button.
     if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) { hideInstallBtn(); return; }
     if (window.navigator && window.navigator.standalone) { hideInstallBtn(); return; }
+    // Inside the native Android app there is nothing to install: hide both
+    // the install button and the "Install on this phone" download option.
+    if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) {
+      hideInstallBtn();
+      var phoneOption = document.getElementById('downloadInstallPhone');
+      if (phoneOption) phoneOption.style.display = 'none';
+      return;
+    }
     window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault();
       deferredPrompt = e;
