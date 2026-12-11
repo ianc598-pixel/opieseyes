@@ -128,9 +128,9 @@ jobs:
 
       - name: Decode release keystore
         env:
-          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PW: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
-          echo "$KEYSTORE_B64" | base64 -d > android-app/android/release.keystore
+          base64 -d android-app/android/release.keystore.enc.b64 | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:KEYSTORE_PW -out android-app/android/release.keystore
           ls -l android-app/android/release.keystore
 
       - name: Build release APK
